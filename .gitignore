@@ -40,3 +40,6 @@ next-env.d.ts
 
 # misc crash dumps
 *.stackdump
+
+# claude code local settings
+.claude/settings.local.json
