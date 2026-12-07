@@ -2,7 +2,11 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { notFound } from 'next/navigation';
-import { getMessages, getTranslations } from 'next-intl/server';
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from 'next-intl/server';
 import ThemeProvider from '@/components/@layout/ThemeProvider';
 import Header from '@/components/@layout/Header';
 import Footer from '@/components/@layout/Footer';
@@ -18,20 +22,32 @@ import '@/assets/styles/globals.scss';
 // 서버에서 읽으므로(레이아웃은 서버 컴포넌트) NEXT_PUBLIC_ 접두사가 필요 없다.
 const analyticsEnabled = process.env.VERCEL_ENV === 'production';
 
+type Locale = (typeof routing.locales)[number];
+
+// 로케일마다 고유한 URL이 있다. 기본 로케일은 접두사가 없다(routing.ts).
+const PATHS: Record<Locale, string> = { ko: '/', en: '/en' };
+
 const META = {
   ko: {
     title: '정의현 | Frontend Developer',
     description:
       '프론트엔드 개발자 정의현의 포트폴리오. React, Next.js, TypeScript 전문.',
     ogLocale: 'ko_KR',
+    person: { name: '정의현', alternateName: 'Uihyun Jung' },
   },
   en: {
     title: 'Uihyun Jung | Frontend Developer',
     description:
       'Frontend developer portfolio of Uihyun Jung. Specializing in React, Next.js, and TypeScript.',
     ogLocale: 'en_US',
+    person: { name: 'Uihyun Jung', alternateName: '정의현' },
   },
 } as const;
+
+// 두 로케일을 빌드 때 구워 둔다. 요청마다 다시 그릴 내용이 없다.
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({
   params,
@@ -39,23 +55,30 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const m = META[locale as keyof typeof META] ?? META.ko;
+  const key: Locale = hasLocale(routing.locales, locale)
+    ? locale
+    : routing.defaultLocale;
+  const m = META[key];
+  const path = PATHS[key];
 
   return {
     metadataBase: new URL(SITE_URL),
     title: m.title,
     description: m.description,
     authors: [{ name: '정의현 (Uihyun Jung)' }],
+    // canonical은 자기 자신이고, hreflang이 두 언어판을 서로 가리킨다.
+    // x-default는 감지 없이 누구에게나 나가는 한국어판이다.
     alternates: {
-      canonical: '/',
+      canonical: path,
+      languages: { ko: PATHS.ko, en: PATHS.en, 'x-default': PATHS.ko },
     },
     openGraph: {
       title: m.title,
       description: m.description,
       type: 'website',
       locale: m.ogLocale,
-      alternateLocale: locale === 'ko' ? 'en_US' : 'ko_KR',
-      url: '/',
+      alternateLocale: key === 'ko' ? 'en_US' : 'ko_KR',
+      url: path,
     },
     twitter: {
       card: 'summary_large_image',
@@ -86,6 +109,8 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+  // 정적 렌더링을 켠다. next-intl의 어떤 함수보다 먼저 불러야 한다.
+  setRequestLocale(locale);
   const messages = await getMessages();
   const a11y = await getTranslations('a11y');
 
@@ -140,10 +165,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'Person',
-              name: '정의현',
-              alternateName: 'Uihyun Jung',
+              ...META[locale].person,
               jobTitle: 'Frontend Developer',
-              url: SITE_URL,
+              url: new URL(PATHS[locale], SITE_URL).href,
               sameAs: [
                 'https://github.com/UihyunJung',
                 'https://www.linkedin.com/in/uihyunjung',

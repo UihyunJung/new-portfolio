@@ -170,3 +170,32 @@
     border-radius: 2px;
   }
 }
+
+// 한글이 들어가는 링크. mono 라벨은 라틴 토큰 전용이라(DESIGN.md) 본문
+// 서체로 받는다. 아이콘이 붙으므로 한 줄로 정렬한다.
+.linkProse {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+// 지금 상태. 본문보다 진하고 앞에 액센트 점 하나.
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-block-end: var(--space-2xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink);
+}
+
+.statusDot {
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}

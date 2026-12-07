@@ -29,15 +29,28 @@ export interface RibbonState {
   pointer: { x: number; y: number; strength: number } | null;
 }
 
-// 선 수와 구간 수는 화질과 비용의 절충이다. 두 겹 × 64줄 × 160구간 = 약
-// 2만 선분이라 매 프레임 그려도 2D 컨텍스트가 2ms 안에 끝낸다.
-const LINES = 64;
-const SEGMENTS = 160;
+/**
+ * 선 수와 구간 수. 화질과 비용의 절충이라 화면 폭에 따라 호출자가 고른다.
+ *
+ * 넓은 화면의 두 겹 × 64줄 × 160구간은 약 2만 선분이다. 데스크톱에서는 한
+ * 프레임이 2ms 안에 끝나지만, 휴대폰급 CPU에서는 프레임마다 50ms를 넘겨
+ * 메인 스레드를 막았다(Lighthouse 모바일의 TBT 4.7초 중 1.7초가 이것이었다).
+ * 좁은 화면은 띠가 작게 그려져 선을 절반 가까이 덜어도 차이가 보이지 않는다.
+ */
+export interface RibbonDetail {
+  lines: number;
+  segments: number;
+}
+
+export const RIBBON_FULL: RibbonDetail = { lines: 64, segments: 160 };
+export const RIBBON_LIGHT: RibbonDetail = { lines: 36, segments: 84 };
+
 const TAU = Math.PI * 2;
 
 // 가장자리 몇 줄은 액센트가 아니라 규칙선 색이다. 액센트가 화면의 5%를
 // 넘지 않게 하는 장치이고, 띠가 배경 격자에서 자라 나온 것처럼 읽힌다.
-const RULE_EDGE = 7;
+// 64줄일 때 7줄이고, 선 수가 줄면 같은 비율로 준다.
+const RULE_EDGE_RATIO = 7 / 64;
 
 // 그라데이션 정지점 수. 가로 페이드와 진입 마스크를 하나의 그라데이션으로
 // 접어 넣기 위해 알파 함수를 이만큼 샘플링한다.
@@ -68,6 +81,7 @@ export function drawRibbon(
   h: number,
   state: RibbonState,
   palette: RibbonPalette,
+  detail: RibbonDetail = RIBBON_FULL,
 ): void {
   const { p, t } = state;
 
@@ -108,8 +122,8 @@ export function drawRibbon(
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
-  drawLayer(ctx, w, h, back, state, palette);
-  drawLayer(ctx, w, h, front, state, palette);
+  drawLayer(ctx, w, h, back, state, palette, detail);
+  drawLayer(ctx, w, h, front, state, palette, detail);
 
   ctx.globalAlpha = 1;
 }
@@ -121,7 +135,11 @@ function drawLayer(
   layer: Layer,
   state: RibbonState,
   palette: RibbonPalette,
+  detail: RibbonDetail,
 ): void {
+  const LINES = detail.lines;
+  const SEGMENTS = detail.segments;
+  const RULE_EDGE = Math.round(LINES * RULE_EDGE_RATIO);
   const crestX = layer.crest * w;
   const amplitude = layer.amplitude * h;
   const baseY = layer.base * h;

@@ -56,9 +56,11 @@
   color: var(--color-ink);
 }
 
+// 본문 서체다. "Web Publisher (팀 리드)"처럼 한글이 섞이는데 mono 스택에는
+// 한글이 없어 그 글자만 시스템 등폭 서체로 떨어진다.
 .role {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
   color: var(--color-accent-text);
 }
 
@@ -67,7 +69,120 @@
   font-size: var(--text-sm);
   line-height: var(--leading-relaxed);
   color: var(--color-ink-2);
-  // Korean wraps at 어절 boundaries (word-break: keep-all), which strands a
-  // 마지막 줄에 한 덩어리만 남는 일이 라틴보다 잦다.
+  // 한국어는 어절 단위로 줄을 바꿔(word-break: keep-all) 마지막 줄에 한
+  // 덩어리만 남는 일이 라틴보다 잦다.
   text-wrap: pretty;
+}
+
+// 역할 아래의 성과 불릿. 프로젝트 패널의 하이라이트와 같은 표시 — 점이
+// 아니라 짧은 액센트 선이다.
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  margin-block-start: var(--space-2xs);
+}
+
+.bullet {
+  position: relative;
+  padding-inline-start: var(--space-md);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-ink-2);
+  text-wrap: pretty;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.7em;
+    inline-size: var(--space-2xs);
+    block-size: var(--rule-hair);
+    background: var(--color-accent);
+  }
+}
+
+// ---- 묶인 회사들 ------------------------------------------------------------
+.group {
+  margin-block-start: var(--space-2xs);
+}
+
+.groupToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-ink-2);
+  cursor: pointer;
+  list-style: none;
+  @include tap-target;
+
+  // 네이티브 펼침 삼각형. 셰브런이 대신한다.
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  @include hover-fine {
+    &:hover {
+      color: var(--color-accent-text);
+    }
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+    border-radius: 2px;
+  }
+}
+
+.chevron {
+  color: var(--color-rule-strong);
+  transition: transform var(--dur-short) var(--ease-out);
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.group[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.members {
+  margin-block-start: var(--space-2xs);
+  border-block-start: var(--rule-hair) solid var(--color-rule);
+}
+
+.member {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3xs);
+  padding-block: var(--space-2xs);
+  border-block-end: var(--rule-hair) solid var(--color-rule);
+
+  @include sm {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    column-gap: var(--space-sm);
+    align-items: baseline;
+  }
+}
+
+.memberPeriod {
+  @include label;
+  @include tnum;
+}
+
+.memberName {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-ink);
+}
+
+.memberNote {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+
+  @include sm {
+    grid-column: 2;
+  }
 }

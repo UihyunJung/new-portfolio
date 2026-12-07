@@ -84,3 +84,65 @@
   font-size: var(--text-sm);
   color: var(--color-muted);
 }
+
+// 일하는 방식 세 열. 수치 띠와 같은 문법 — 위는 규칙선, 열 사이는 헤어라인.
+.principles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block-start: var(--space-2xl);
+  border-block-start: var(--rule-hair) solid var(--color-rule-2);
+
+  @include md {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.principle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding-block: var(--space-md);
+  border-block-end: var(--rule-hair) solid var(--color-rule);
+  @include reveal-on-scroll(entry 6% entry 60%);
+
+  &:nth-child(2) {
+    @include reveal-on-scroll(entry 12% entry 66%);
+  }
+
+  &:nth-child(3) {
+    @include reveal-on-scroll(entry 18% entry 72%);
+  }
+
+  @include md {
+    padding-inline-end: var(--space-md);
+    border-block-end: none;
+
+    & + & {
+      padding-inline-start: var(--space-md);
+      border-inline-start: var(--rule-hair) solid var(--color-rule);
+    }
+  }
+}
+
+.principleNum {
+  @include label;
+  color: var(--color-accent-text);
+}
+
+// 섹션 제목보다 작고 본문보다 크다. 한글이 주인 줄이라 디스플레이 스택이
+// Wanted Sans로 받는다.
+.principleTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.principleBody {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-ink-2);
+  text-wrap: pretty;
+}

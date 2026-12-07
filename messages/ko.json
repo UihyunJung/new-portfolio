@@ -19,46 +19,47 @@
     "greeting": "안녕하세요",
     "name": "정의현",
     "title": "Frontend Developer",
-    "description": "사용자 경험을 최우선으로 생각하는 프론트엔드 개발자입니다.\n10년 이상의 웹 개발 경험을 바탕으로, 성능과 접근성을 고려한\n모던 웹 애플리케이션을 만듭니다.",
-    "ctaAriaLabel": "소개 섹션으로 스크롤",
+    "description": "8년간 웹 퍼블리싱으로 마크업과 접근성의 기본기를 다졌고, 11개 언어로 서비스되는 글로벌 게임 플랫폼의 프론트엔드 리아키텍처링을 리드했습니다.",
     "ctaProjects": "프로젝트",
+    "ctaResume": "이력서 PDF",
     "ctaContact": "연락하기",
     "specTitle": "PROFILE",
     "spec": {
       "years": "10년+"
-    },
-    "chapters": {
-      "intro": {
-        "title": "사용자의 자리에서 시작합니다"
-      },
-      "approach": {
-        "title": "빠르고, 누구에게나 닿는 화면",
-        "body": "성능과 접근성은 나중에 붙이는 옵션이 아닙니다.\n서버에서 완성되어 오는 마크업, CSS로 움직이는 모션,\n키보드와 스크린 리더로 끝까지 확인한 흐름을 기본으로 둡니다."
-      },
-      "scale": {
-        "title": "오래 가는 코드를 만듭니다",
-        "body": "상태 관리 설계부터 E2E 테스트까지,\n다음 사람이 이어받아도 흔들리지 않는 기반을 세우는 데 시간을 씁니다."
-      }
     }
   },
   "about": {
-    "heading": "About Me",
+    "heading": "소개",
     "bio": "온라인 게임 플랫폼의 프론트엔드 개발부터 다양한 웹 서비스 구축까지, 폭넓은 경험을 쌓아왔습니다.\nReact, Next.js, TypeScript를 중심으로 사용자 중심의 인터페이스를 설계하고,\n성능 최적화와 접근성에 깊은 관심을 가지고 있습니다.",
     "highlight1": {
       "value": "10+",
-      "label": "년 웹 개발 경험"
+      "label": "년 웹 퍼블리싱·프론트엔드"
     },
     "highlight2": {
       "value": "11",
       "label": "개 언어 다국어 지원 경험"
     },
     "highlight3": {
-      "value": "E2E",
-      "label": "테스트 자동화 구축"
+      "value": "E2E 27 · 유닛 300",
+      "label": "테스트 체계 수립"
+    },
+    "principles": {
+      "user": {
+        "title": "사용자의 자리에서 시작합니다",
+        "body": "사용자 경험을 가장 먼저 생각합니다."
+      },
+      "reach": {
+        "title": "빠르고, 누구에게나 닿는 화면",
+        "body": "성능과 접근성은 나중에 붙이는 옵션이 아닙니다. 서버에서 완성되어 오는 마크업, CSS로 움직이는 모션, 키보드와 스크린 리더로 끝까지 확인한 흐름을 기본으로 합니다."
+      },
+      "lasting": {
+        "title": "오래 가는 코드를 만듭니다",
+        "body": "상태 관리 설계부터 E2E 테스트까지, 다음 사람이 이어받아도 흔들리지 않는 기반을 세우는 데 시간을 씁니다."
+      }
     }
   },
   "skills": {
-    "heading": "Skills",
+    "heading": "기술",
     "categories": {
       "frontend": "Frontend",
       "styling": "Styling",
@@ -66,90 +67,191 @@
       "testing": "Testing",
       "tools": "Tools & DevOps",
       "libraries": "Libraries"
+    },
+    "levels": {
+      "core": "주력",
+      "used": "사용 경험"
     }
   },
   "experience": {
-    "heading": "Experience",
+    "heading": "경력",
+    "groupToggle": "{count}개사 보기",
     "items": {
       "doubledown": {
         "company": "(주)더블다운게임즈",
         "role": "Frontend Developer",
-        "description": "온라인 게임 플랫폼 로비 프론트엔드 개발. Next.js, React, TypeScript 기반의 대규모 SPA 구축 및 11개 언어 다국어 지원."
+        "bullets": {
+          "b1": "글로벌 온라인 게임 플랫폼 로비 프론트엔드 v1 개발에 참여, 프론트엔드 4인 팀에서 v2 리아키텍처링 프로젝트 리드",
+          "b2": "11개 언어 i18n 파이프라인 구축",
+          "b3": "Playwright E2E 27개 시나리오, Vitest 유닛 테스트 약 300개 체계 수립"
+        }
       },
       "darum": {
         "company": "(주)다름",
-        "role": "Web Publisher",
-        "description": "다양한 웹 서비스의 UI 개발 및 퍼블리싱. 반응형 웹 구현, 크로스 브라우징 대응, 웹 접근성 준수."
+        "role": "Web Publisher (팀 리드)",
+        "bullets": {
+          "b1": "4인 퍼블리싱 팀 리드, 금융·기업 고객사 18곳 25건 수행",
+          "b2": "WCAG 2.1 AA 접근성 준수와 크로스 브라우징 대응"
+        }
       },
       "hexafactory": {
         "company": "(주)헥사팩토리",
         "role": "Web Publisher / Web Planner",
-        "description": "웹 퍼블리싱 및 기획 업무. 서비스 UI/UX 설계와 프론트엔드 구현."
+        "bullets": {
+          "b1": "웹 퍼블리싱과 서비스 기획 병행, UI/UX 설계부터 구현까지 담당"
+        }
+      },
+      "planner": {
+        "company": "Web Planner",
+        "role": "3개사",
+        "description": "웹 서비스 기획 및 프로젝트 관리"
       },
       "itline": {
         "company": "(주)아이티라인",
-        "role": "Web Planner",
-        "description": "웹 서비스 기획 및 프로젝트 관리."
+        "description": "웹 서비스 기획 및 프로젝트 관리"
       },
       "ise": {
         "company": "아이에스이 시스템즈",
-        "role": "Web Planner",
-        "description": "웹 서비스 기획."
+        "description": "웹 서비스 기획"
       },
       "opinity": {
         "company": "오피니티 에이피",
-        "role": "Web Planner",
-        "description": "웹 서비스 기획."
+        "description": "웹 서비스 기획"
       }
+    },
+    "education": {
+      "school": "단국대학교(천안) 산업공학과 졸업"
+    },
+    "certification": {
+      "name": "정보처리산업기사"
     }
   },
   "projects": {
-    "heading": "Projects",
+    "heading": "프로젝트",
     "roleLabel": "ROLE",
     "typeBadgeWork": "업무",
     "typeBadgePersonal": "개인",
     "items": {
-      "lobbyV2": {
-        "title": "게임 플랫폼 로비 프론트엔드 v2",
-        "description": "글로벌 온라인 게임 플랫폼의 차세대 로비 시스템. 레거시 v1의 기술 부채를 해소하고 성능·확장성·테스트 커버리지를 전면 개선한 리아키텍처링 프로젝트.",
-        "role": "프론트엔드 개발 리드",
+      "lobby": {
+        "title": "글로벌 게임 플랫폼 로비 프론트엔드 (v1 → v2)",
+        "org": "(주)더블다운게임즈",
+        "role": "v1 프론트엔드 개발 → v2 프로젝트 리드 (프론트엔드 4인 팀)",
+        "headline": "E2E 27개 · 유닛 약 300개 테스트 체계 수립, 지원 언어 10 → 11개",
+        "summary": "11개 언어로 서비스되는 온라인 게임 플랫폼 로비의 v1 개발에 참여하고, v2 리아키텍처링을 리드했습니다.",
+        "problem": "v1을 빠르게 출시한 뒤 전역 상태와 서버 데이터가 뒤섞여 변경 비용이 커졌고, 번역 누락과 회귀 버그를 배포 전에 잡을 장치가 부족했습니다.",
+        "backstory": "v1에서는 인게임 설정·내역 화면 등 기능 개발과 운영을 맡았습니다.",
+        "results": {
+          "r1": {
+            "value": "27",
+            "label": "Playwright E2E 시나리오 — 스펙 11개, 브라우저 4종(Chromium · Firefox · WebKit · 모바일 Chrome) 구성"
+          },
+          "r2": {
+            "value": "약 300",
+            "label": "Vitest 유닛 테스트 — 40개 파일, 커버리지 임계값에 못 미치면 실패 처리"
+          },
+          "r3": {
+            "value": "10 → 11",
+            "label": "지원 언어 확장, 번역 키 스캔과 번역 시트 동기화 파이프라인 운영"
+          }
+        },
         "highlights": {
-          "h1": "Jotai + TanStack Query 기반 상태 관리 아키텍처 설계로 서버/클라이언트 상태 분리 및 캐시 최적화",
-          "h2": "next-intl 기반 11개 언어 i18n 파이프라인 구축, 런타임 번역 누락 감지 시스템 도입",
-          "h3": "WebSocket 기반 실시간 게임 상태 동기화 및 자동 재연결 로직 구현",
-          "h4": "Playwright E2E + Vitest 유닛 테스트 체계 수립, CI 파이프라인에 자동화 테스트 통합"
-        }
-      },
-      "lobbyV1": {
-        "title": "게임 플랫폼 로비 프론트엔드 v1",
-        "description": "온라인 게임 플랫폼 로비의 초기 프론트엔드를 제로부터 구축. 다국어 지원과 인증 시스템, 실시간 통신 등 플랫폼의 핵심 인프라를 설계하고 운영까지 담당.",
-        "role": "프론트엔드 개발",
-        "highlights": {
-          "h1": "Recoil + SWR 기반 전역 상태 관리 및 서버 데이터 페칭 아키텍처 설계",
-          "h2": "next-auth 기반 인증/인가 플로우 구현, 세션 관리 및 보안 미들웨어 설계",
-          "h3": "10개 언어 다국어 지원 체계 구축 및 지역별 콘텐츠 분기 로직 구현"
+          "h1": "Jotai + TanStack Query로 클라이언트 상태와 서버 상태 분리, 캐시 전략 정립",
+          "h2": "next-intl 기반 11개 언어 i18n 파이프라인 — 코드에서 번역 키를 스캔해 번역 시트와 동기화",
+          "h3": "WebSocket 실시간 게임 상태 동기화와 자동 재연결",
+          "h4": "쿠키 세션 기반 인증으로 전환, API 프록시의 Origin 검증과 탭 간 세션 동기화"
+        },
+        "decisions": {
+          "state": {
+            "area": "상태 관리",
+            "v1": "Recoil",
+            "v2": "Jotai",
+            "why": "React 19로 올리면서, React 19를 지원하지 않고 개발이 멈춘 Recoil을 대체했습니다. 서버에서 온 데이터는 atom에 복사하지 않고 화면 상태만 작은 atom으로 둡니다."
+          },
+          "data": {
+            "area": "서버 데이터",
+            "v1": "SWR",
+            "v2": "TanStack Query",
+            "why": "v1은 SWR 래퍼와 전역 atom에 서버 응답이 나뉘어 있었습니다. 조회와 변경을 쿼리 훅 두 개로 통일하고 재조회는 라이브러리 기본 동작에 맡겼습니다."
+          },
+          "testing": {
+            "area": "테스트",
+            "v1": "Jest 설정만 존재",
+            "v2": "Vitest + Playwright",
+            "why": "ESM·TypeScript를 변환 설정 없이 실행하고 React 19와 호환됩니다. E2E는 한 벌의 시나리오로 브라우저 4종을 검증합니다."
+          },
+          "framework": {
+            "area": "프레임워크",
+            "v1": "Next.js 14 · React 18",
+            "v2": "Next.js 16 · React 19",
+            "why": "React Compiler의 자동 메모이제이션을 쓰기 위해서입니다."
+          }
+        },
+        "diagram": {
+          "title": "로비 v2의 데이터 흐름",
+          "desc": "화면은 두 저장소에서 읽는다. 화면 상태는 Jotai atom에, 서버 데이터는 TanStack Query 캐시에 있다. 서버 데이터는 API 프록시를 거쳐 API 서버에서 오고, WebSocket 메시지는 핸들러가 받아 두 저장소를 갱신한다. 번역은 코드의 키를 스캔해 번역 시트와 동기화한 뒤 로케일별 JSON으로 내려받아 next-intl이 렌더링한다.",
+          "ui": "화면 (React 컴포넌트)",
+          "client": "클라이언트 상태",
+          "clientNote": "Jotai atom — 화면 상태",
+          "server": "서버 상태",
+          "serverNote": "TanStack Query 캐시",
+          "proxy": "API 프록시",
+          "api": "API 서버",
+          "socket": "WebSocket",
+          "socketNote": "메시지 핸들러 · 자동 재연결",
+          "i18n": "i18n 파이프라인",
+          "i18nScan": "키 스캔",
+          "i18nSheet": "번역 시트",
+          "i18nJson": "로케일 JSON × 11",
+          "i18nRender": "next-intl",
+          "read": "읽기",
+          "fetch": "조회 · 변경",
+          "patch": "갱신"
         }
       },
       "publishing": {
-        "title": "대규모 웹 퍼블리싱 프로젝트",
-        "description": "6년간 다양한 기업·기관의 웹사이트와 서비스 UI를 퍼블리싱. 반응형 웹, 크로스 브라우저 호환, 웹 접근성(WCAG) 준수를 핵심 원칙으로 수십 건의 프로젝트를 수행.",
-        "role": "웹 퍼블리셔 (리드)",
+        "title": "금융·기업 웹 퍼블리싱 25건",
+        "org": "(주)다름",
+        "role": "웹 퍼블리셔 리드 (퍼블리싱 4인 팀)",
+        "headline": "고객사 18곳 · 25건, WCAG 2.1 AA 준수",
+        "summary": "4인 퍼블리싱 팀을 리드하며 6년간 고객사 18곳, 25건의 프로젝트를 수행했습니다.",
+        "results": {
+          "r1": {
+            "value": "25건",
+            "label": "고객사 18곳 — NH농협은행, 키움증권, 하나금융그룹, 볼보트럭코리아 등"
+          },
+          "r2": {
+            "label": "WCAG 2.1 AA 기준 준수, 키보드·스크린 리더 호환성 검증"
+          },
+          "r3": {
+            "label": "IE11부터 최신 브라우저까지 크로스 브라우징 대응"
+          }
+        },
         "highlights": {
-          "h1": "시맨틱 마크업과 SCSS 기반 컴포넌트 스타일 아키텍처 설계, 재사용 가능한 UI 패턴 라이브러리 구축",
-          "h2": "IE11~최신 브라우저 크로스 브라우징 대응 및 모바일·태블릿·데스크톱 반응형 레이아웃 구현",
-          "h3": "WCAG 2.1 AA 기준 웹 접근성 준수, 키보드 네비게이션·스크린 리더 호환성 검증"
+          "h1": "시맨틱 마크업과 SCSS 컴포넌트 스타일 아키텍처 설계",
+          "h2": "프로젝트 간 재사용 가능한 UI 패턴 라이브러리 구축",
+          "h3": "모바일·태블릿·데스크톱 반응형 레이아웃"
         }
       },
       "reviewAnalyzer": {
         "title": "Place Review Analyzer",
-        "description": "Google Maps 리뷰를 AI로 요약·분석해 주는 크롬 확장 프로그램. Claude Code와 페어 프로그래밍하며 기획·설계부터 배포까지 단독으로 완성한 AI 어시스턴트 개발 프로젝트.",
-        "role": "풀스택 개발 (AI 페어 프로그래밍)",
-        "highlights": {
-          "h1": "Claude Code에게 요구사항과 제약을 명확히 전달하고 설계 결정을 함께 검토하며, 확장·백엔드·결제 인프라를 AI 주도로 구현",
-          "h2": "TypeScript 기반 Google Maps 리뷰 스크레이퍼 설계 및 Vitest 픽스처 테스트로 DOM 구조 변경에 대응",
-          "h3": "Cloudflare Workers + Supabase + Gemini API로 분석 파이프라인 구축, 레이트 리밋·사용량 추적·프리미엄 권한 검증 로직 분리",
-          "h4": "Paddle Billing 기반 구독 결제 및 무료 티어 일일 한도 시스템, 90일 분석 히스토리 저장 구현"
+        "role": "풀스택 개발",
+        "headline": "Chrome Web Store 출시 · 누적 설치 789회",
+        "summary": "Google Maps 리뷰를 AI로 요약·분석하는 크롬 확장 프로그램을 기획부터 결제, 스토어 출시까지 혼자 완성했습니다.",
+        "results": {
+          "r1": {
+            "value": "789",
+            "label": "Chrome Web Store 누적 설치"
+          },
+          "r2": {
+            "label": "Chrome Web Store 정식 출시, Paddle 구독 결제와 무료 티어 일일 한도를 갖춘 유료 서비스로 운영"
+          }
         },
+        "highlights": {
+          "h1": "Google Maps DOM 구조 변경에 대비한 리뷰 스크레이퍼와 Vitest 픽스처 테스트",
+          "h2": "Cloudflare Workers + Supabase + Gemini API 분석 파이프라인, 레이트 리밋과 사용량 추적",
+          "h3": "Paddle Billing 구독, 프리미엄 권한 검증, 90일 분석 히스토리"
+        },
+        "method": "Claude Code와 페어 프로그래밍. 요구사항과 제약을 정의하고 설계 결정을 검토하는 역할을 맡았습니다.",
         "shots": {
           "review-analyzer-1": "지도 위 진입점",
           "review-analyzer-2": "AI 항목별 점수",
@@ -160,14 +262,28 @@
       },
       "averageDown": {
         "title": "Stock Average Down Calculator",
-        "description": "주식 물타기 평균단가를 계산해 주는 크롬 확장 프로그램. AI 코딩 어시스턴트를 활용해 바닐라 JS 확장부터 서버리스 백엔드·결제 연동까지 1인 개발로 스토어 출시까지 완료.",
-        "role": "풀스택 개발 (AI 페어 프로그래밍)",
-        "highlights": {
-          "h1": "Claude Code와 함께 요구사항 정리·코드 생성·리팩토링 사이클을 반복하며 의존성 없는 경량 Vanilla JS + Vite 확장 구현",
-          "h2": "8개 언어(EN/KO/JA/ZH-CN/ZH-TW/DE/ES/PT) 다국어 지원 및 다크모드 자동 대응",
-          "h3": "Vercel Serverless + Upstash Redis 기반 구독 상태 검증 백엔드 설계, Paddle Billing(Merchant of Record) 연동",
-          "h4": "Pro 구독으로 추가 통화(KRW/JPY/EUR/GBP/CNY/INR/BRL) 잠금 해제 기능 구현 및 Chrome Web Store 정식 배포"
+        "role": "풀스택 개발",
+        "headline": "Chrome Web Store 출시 · 8개 언어 · 구독 결제",
+        "summary": "주식 물타기 평균단가를 계산하는 크롬 확장 프로그램. 8개 언어와 구독 결제를 갖춰 스토어에 출시했습니다.",
+        "results": {
+          "r1": {
+            "label": "Chrome Web Store 정식 출시"
+          },
+          "r2": {
+            "value": "8개 언어",
+            "label": "EN/KO/JA/ZH-CN/ZH-TW/DE/ES/PT 지원, 다크모드 자동 대응"
+          },
+          "r3": {
+            "value": "7개 통화",
+            "label": "Pro 구독으로 KRW/JPY/EUR/GBP/CNY/INR/BRL 추가 제공"
+          }
         },
+        "highlights": {
+          "h1": "의존성 없는 Vanilla JS + Vite 경량 확장",
+          "h2": "Vercel Serverless + Upstash Redis 구독 상태 검증 백엔드",
+          "h3": "Paddle Billing(Merchant of Record) 연동"
+        },
+        "method": "Claude Code 활용 1인 개발",
         "shots": {
           "average-down-1": "계산 결과",
           "average-down-2": "목표 평단가",
@@ -178,12 +294,20 @@
       },
       "noopdaaBlog": {
         "title": "Noopdaa Blog",
-        "description": "Turborepo 모노레포 기반의 풀스택 블로그 플랫폼. 공개 블로그와 관리자 대시보드를 독립 앱으로 분리하고, 공유 패키지를 통해 타입 안전성과 코드 재사용성을 확보.",
-        "role": "풀스택 개발 (개인 프로젝트)",
+        "role": "풀스택 개발",
+        "headline": "noopdaa.com 실서비스 운영 중",
+        "summary": "직접 운영 중인 블로그 플랫폼. 공개 블로그와 관리자 대시보드를 Turborepo 모노레포로 분리했습니다.",
+        "results": {
+          "r1": {
+            "label": "noopdaa.com 실서비스 운영"
+          },
+          "r2": {
+            "label": "블로그 앱, 어드민 앱, 공유 패키지(DB, UI, Config) 구조로 타입과 UI 재사용"
+          }
+        },
         "highlights": {
-          "h1": "Turborepo 모노레포 아키텍처로 블로그 앱 / 어드민 대시보드 / 공유 패키지(DB, UI, Config) 분리",
-          "h2": "Supabase RLS 정책 기반 보안 모델 설계, DB 트리거를 활용한 조회수 자동 집계 및 프로필 자동 생성",
-          "h3": "방문자 분석 대시보드 구축 — 디바이스, 브라우저, 리퍼러 추적 및 Recharts 기반 시각화"
+          "h1": "Supabase RLS 정책 기반 보안 모델, DB 트리거로 조회수 집계와 프로필 자동 생성",
+          "h2": "방문자 분석 대시보드(디바이스, 브라우저, 리퍼러) Recharts 시각화"
         },
         "shots": {
           "noopdaa-blog-1": "블로그 홈",
@@ -195,8 +319,6 @@
       }
     },
     "stackLabel": "STACK",
-    "linkGithub": "GitHub",
-    "linkLive": "바로가기",
     "highlightsLabel": "HIGHLIGHTS",
     "shotsLabel": "SCREENS",
     "shotsHint": "눌러서 크게 보기",
@@ -315,11 +437,27 @@
       }
     },
     "typeLabel": "TYPE",
-    "linkLabel": "LINK"
+    "linkLabel": "LINK",
+    "orgLabel": "ORG",
+    "periodLabel": "PERIOD",
+    "problemLabel": "PROBLEM",
+    "backstoryLabel": "V1",
+    "decisionsLabel": "DECISIONS",
+    "decisionsCaption": "v2 리아키텍처링에서 내린 기술 결정",
+    "decisionArea": "영역",
+    "decisionWhy": "바꾼 이유",
+    "resultsLabel": "RESULTS",
+    "diagramLabel": "ARCHITECTURE",
+    "methodLabel": "METHOD",
+    "legacyStackLabel": "V1",
+    "linkLive": "서비스 바로가기",
+    "linkGithub": "GitHub 저장소"
   },
   "contact": {
-    "heading": "Contact",
+    "heading": "연락처",
+    "status": "프론트엔드 · 웹 퍼블리셔 포지션 구직 중",
     "description": "새로운 기회나 협업에 관심이 있으시다면 편하게 연락 주세요.",
+    "resume": "이력서 PDF",
     "copy": "복사",
     "copied": "복사됨",
     "links": {
