@@ -141,8 +141,10 @@ RESULTS가 항상 HIGHLIGHTS 위에 온다. 수치가 없는 성과에는 `value
 않는다 — 숫자처럼 보이는 것을 지어 세우지 않는다.
 
 그 밖에 `app/lib/resume.ts`(이력서 PDF가 있는 로케일에만 링크를 낸다),
-`app/lib/og.tsx`(로케일별 공유 이미지)가 있다. 이력서 PDF의 원본은
-`scripts/resume/`의 HTML이고 `node scripts/resume/build.mjs`로 다시 낸다.
+`app/lib/og.tsx`(로케일별 공유 이미지)가 있다. 이력서는 직접 만든 PDF를
+`public/resume/`에 그대로 넣는다 — 국문 `정의현_이력서.pdf`, 영문
+`uihyun-jung_resume.pdf`. 저장소 안에서 생성하지 않는다. 사이트 문구를 고치면
+이력서의 같은 문구도 맞춰 다시 넣을 것.
 
 번역이 필요한 문자열은 데이터 파일이 아니라 메시지 파일에 둔다. 데이터
 파일은 키와 번역하지 않는 값(기간, 이미지 크기, 기술 이름)만 갖는다.

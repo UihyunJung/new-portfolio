@@ -9,6 +9,7 @@ import HeroCanvas from '@components/@atoms/HeroCanvas';
 import useMagnetic from '@hooks/useMagnetic';
 import usePointerField from '@hooks/usePointerField';
 import { CORE_SKILL_NAMES } from '@lib/data/skills';
+import type { Resume } from '@lib/resume';
 import styles from './HeroSection.module.scss';
 
 // 여기 값은 전부 프로젝트의 데이터 파일에서 온다 — skills.ts, projects.ts,
@@ -33,13 +34,13 @@ const ROLE_CUE = 470;
 const ROLE_STEP = 90;
 
 interface HeroSectionProps {
-  /** 이 로케일의 이력서 PDF 경로. 파일이 없으면 버튼을 그리지 않는다. */
-  resumeHref?: string;
+  /** 이 로케일의 이력서 PDF. 파일이 없으면 버튼을 그리지 않는다. */
+  resume?: Resume;
 }
 
 // 한 화면짜리 히어로. 이름·직함·한 줄 소개·CTA와 프로필 패널이 스크롤 없이
 // 전부 보인다. 스크롤로 넘기는 장면은 없다 — 이유는 SCSS 머리말에.
-export default function HeroSection({ resumeHref }: HeroSectionProps) {
+export default function HeroSection({ resume }: HeroSectionProps) {
   const t = useTranslations('hero');
   // 스테이지가 커서 스포트라이트의 기준이자 캔버스 진행률의 기준이다.
   const stageRef = usePointerField<HTMLDivElement>();
@@ -93,9 +94,13 @@ export default function HeroSection({ resumeHref }: HeroSectionProps) {
                 <ArrowRight size={15} aria-hidden="true" />
               </button>
               {/* 내려받기라 버튼이 아니라 링크다. download 속성이 새 탭에서
-                  PDF를 여는 대신 파일로 저장하게 한다. */}
-              {resumeHref && (
-                <a href={resumeHref} download className={styles.secondary}>
+                  PDF를 여는 대신 파일로 저장하게 하고, 저장될 이름도 정한다. */}
+              {resume && (
+                <a
+                  href={resume.href}
+                  download={resume.filename}
+                  className={styles.secondary}
+                >
                   {t('ctaResume')}
                   <Download size={14} aria-hidden="true" />
                 </a>

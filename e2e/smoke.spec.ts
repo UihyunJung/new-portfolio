@@ -167,10 +167,16 @@ for (const view of [
   });
 }
 
+const RESUME_FILES = {
+  ko: '정의현_이력서.pdf',
+  en: 'uihyun-jung_resume.pdf',
+} as const;
+
 for (const { path, lang } of LOCALES) {
   test(`이력서 링크는 ${lang} PDF를 내려받는다`, async ({ page, request }) => {
     await page.goto(path);
-    const href = `/resume/uihyun-jung-${lang}.pdf`;
+    const filename = RESUME_FILES[lang];
+    const href = `/resume/${encodeURIComponent(filename)}`;
     // 히어로와 Contact 두 곳.
     const links = page.locator(`a[download][href="${href}"]`);
     await expect(links).toHaveCount(2);
@@ -183,9 +189,7 @@ for (const { path, lang } of LOCALES) {
     await links.first().focus();
     const download = page.waitForEvent('download');
     await page.keyboard.press('Enter');
-    expect((await download).suggestedFilename()).toBe(
-      `uihyun-jung-${lang}.pdf`,
-    );
+    expect((await download).suggestedFilename()).toBe(filename);
   });
 }
 

@@ -7,20 +7,21 @@ import { ArrowUpRight, Copy, Check, Download } from 'lucide-react';
 import SectionWrapper from '@components/@atoms/SectionWrapper';
 import SectionHeading from '@components/@atoms/SectionHeading';
 import { socialLinks } from '@lib/data/socialLinks';
+import type { Resume } from '@lib/resume';
 import type { WritingPost } from '@lib/writing';
 import styles from './ContactSection.module.scss';
 
 const EMAIL = 'uihyun.jung@gmail.com';
 
 interface ContactSectionProps {
-  /** 이 로케일의 이력서 PDF 경로. 파일이 없으면 링크를 그리지 않는다. */
-  resumeHref?: string;
+  /** 이 로케일의 이력서 PDF. 파일이 없으면 링크를 그리지 않는다. */
+  resume?: Resume;
   /** 블로그 RSS의 최신 글. 피드를 못 읽으면 빈 배열이고 블록을 그리지 않는다. */
   posts: WritingPost[];
 }
 
 export default function ContactSection({
-  resumeHref,
+  resume,
   posts,
 }: ContactSectionProps) {
   const t = useTranslations('contact');
@@ -78,11 +79,11 @@ export default function ContactSection({
       </div>
 
       <ul className={styles.links}>
-        {resumeHref && (
+        {resume && (
           <li>
             <a
-              href={resumeHref}
-              download
+              href={resume.href}
+              download={resume.filename}
               className={clsx(styles.link, styles.linkProse)}
             >
               {t('resume')}
