@@ -79,3 +79,33 @@ test('언어 전환은 링크이고 보고 있던 섹션을 유지한다', async
   await expect(page).toHaveURL(/\/en#projects$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
+
+test('초기 로드 폰트 합계가 300KB 이하이고 rest 서브셋은 받지 않는다', async ({
+  page,
+}) => {
+  const fonts: { url: string; bytes: number }[] = [];
+  page.on('response', async (response) => {
+    if (!response.url().endsWith('.woff2')) return;
+    fonts.push({
+      url: response.url(),
+      bytes: (await response.body()).byteLength,
+    });
+  });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  // 접힌 패널의 글자까지 그리게 한 뒤 잰다.
+  await page.evaluate(() => {
+    for (const d of document.querySelectorAll('details')) d.open = true;
+  });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForLoadState('networkidle');
+
+  const total = fonts.reduce((sum, font) => sum + font.bytes, 0);
+  expect(fonts.length).toBeGreaterThan(0);
+  expect(total).toBeLessThanOrEqual(300 * 1024);
+  // rest는 site에 없는 한글이 화면에 있을 때만 내려온다. 내려왔다면 문구를
+  // 고치고 `npm run fonts:subset`을 안 돌린 것이다.
+  expect(fonts.some((font) => /WantedSans\.rest|WantedSans_rest/i.test(font.url))).toBe(false);
+  console.log(
+    `fonts: ${fonts.length}개, ${(total / 1024).toFixed(1)}KB — ${fonts.map((f) => `${f.url.split('/').pop()} ${(f.bytes / 1024).toFixed(0)}KB`).join(', ')}`,
+  );
+});
