@@ -279,17 +279,3 @@ test('기본 로케일의 접두사 주소는 접두사 없는 주소로 간다'
   expect(response.status()).toBe(307);
   expect(response.headers()['location']).toBe('/');
 });
-
-test('블로그 글은 RSS의 최신 글이고 블로그로만 간다', async ({ page }) => {
-  await page.goto('/');
-  const links = page.locator('#contact ol a');
-  const count = await links.count();
-  // 빌드 때 피드를 못 읽었으면 블록 자체가 없다. 그건 실패가 아니다.
-  test.skip(count === 0, '빌드 시점에 블로그 피드를 읽지 못했다');
-  expect(count).toBeLessThanOrEqual(3);
-  for (const href of await links.evaluateAll((list) =>
-    list.map((a) => a.getAttribute('href')),
-  )) {
-    expect(href).toMatch(/^https:\/\/noopdaa\.com\//);
-  }
-});

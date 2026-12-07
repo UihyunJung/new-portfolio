@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import * as fontkit from 'fontkit';
-import { collectContentChars, FEED_SOURCE } from './content-chars.mjs';
+import { collectContentChars } from './content-chars.mjs';
 import { ksx1001Hangul } from './charsets.mjs';
 
 const HERE = import.meta.dirname;
@@ -27,19 +27,14 @@ const label = (char) =>
 
 const missing = [];
 const unsupported = [];
-// 블로그의 새 글 제목에만 있는 글자. 저장소가 바뀌지 않아도 생기므로 실패로
-// 치지 않는다 — 화면에서는 rest 서브셋이 받아 같은 서체로 그려진다.
-const fromFeed = [];
-for (const [char, file] of await collectContentChars()) {
+for (const [char, file] of collectContentChars()) {
   const code = char.codePointAt(0);
   // 제어 문자(줄바꿈 등)는 글리프가 필요 없다.
   if (code < 0x20) continue;
   if (site.hasGlyphForCodePoint(code)) continue;
-  if (!original.hasGlyphForCodePoint(code))
-    unsupported.push(`${label(char)} — ${file}`);
-  else if (file.startsWith(FEED_SOURCE))
-    fromFeed.push(`${label(char)} — ${file}`);
-  else missing.push(`${label(char)} — ${file}`);
+  if (original.hasGlyphForCodePoint(code))
+    missing.push(`${label(char)} — ${file}`);
+  else unsupported.push(`${label(char)} — ${file}`);
 }
 
 const uncovered = ksx1001Hangul().filter((char) => {
@@ -57,12 +52,6 @@ if (unsupported.length) {
     `원본 Wanted Sans에 없는 글자 ${unsupported.length}개 (시스템 서체로 표시):`,
   );
   for (const line of unsupported) console.warn(`  ${line}`);
-}
-if (fromFeed.length) {
-  console.warn(
-    `블로그 새 글의 글자 ${fromFeed.length}개가 site 서브셋에 없다. 방문자는 이 글자 때문에 rest 서브셋을 받는다 — npm run fonts:subset 을 돌려 둘 것:`,
-  );
-  for (const line of fromFeed) console.warn(`  ${line}`);
 }
 if (missing.length) {
   failed = true;

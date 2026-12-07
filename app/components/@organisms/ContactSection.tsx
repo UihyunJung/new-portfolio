@@ -1,14 +1,13 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import clsx from 'clsx';
-import { ArrowUpRight, Copy, Check, Download } from 'lucide-react';
+import { Copy, Check, Download } from 'lucide-react';
 import SectionWrapper from '@components/@atoms/SectionWrapper';
 import SectionHeading from '@components/@atoms/SectionHeading';
 import { socialLinks } from '@lib/data/socialLinks';
 import type { Resume } from '@lib/resume';
-import type { WritingPost } from '@lib/writing';
 import styles from './ContactSection.module.scss';
 
 const EMAIL = 'uihyun.jung@gmail.com';
@@ -16,17 +15,11 @@ const EMAIL = 'uihyun.jung@gmail.com';
 interface ContactSectionProps {
   /** 이 로케일의 이력서 PDF. 파일이 없으면 링크를 그리지 않는다. */
   resume?: Resume;
-  /** 블로그 RSS의 최신 글. 피드를 못 읽으면 빈 배열이고 블록을 그리지 않는다. */
-  posts: WritingPost[];
 }
 
-export default function ContactSection({
-  resume,
-  posts,
-}: ContactSectionProps) {
+export default function ContactSection({ resume }: ContactSectionProps) {
   const t = useTranslations('contact');
   const a11y = useTranslations('a11y');
-  const locale = useLocale();
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -107,60 +100,6 @@ export default function ContactSection({
             </li>
           ))}
       </ul>
-
-      {/* 블로그의 최신 글 세 개. 페이지(서버)가 RSS를 읽어 넘겨준다.
-          연락 수단이 아니라 읽을거리라 위의 링크 줄과 한 묶음으로 보이면
-          안 된다 — 프로젝트·경력 목록과 같은 문법(굵은 규칙선, 제목, 헤어라인
-          행)으로 따로 선다.
-
-          블로그가 한국어라 제목은 두 언어판 모두 원제이고, 영어판에서도
-          리더가 한국어로 읽도록 lang을 붙인다. "새 창" 안내는 페이지의 언어로
-          되돌린다. */}
-      {posts.length > 0 && (
-        <section className={styles.writing} aria-labelledby="writing-heading">
-          <div className={styles.writingHead}>
-            <h3 id="writing-heading" className={styles.writingTitle}>
-              {t('writingHeading')}
-            </h3>
-            <a
-              href="https://noopdaa.com"
-              className={styles.link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              noopdaa.com
-              <span className="sr-only"> {a11y('newWindow')}</span>
-            </a>
-          </div>
-          <ol className={styles.writingList}>
-            {posts.map((post, i) => (
-              <li key={post.href} className={styles.writingItem}>
-                <span className={styles.writingNum} aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <a
-                  href={post.href}
-                  className={styles.writingLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  lang="ko"
-                >
-                  {post.title}
-                  <span className="sr-only" lang={locale}>
-                    {' '}
-                    {a11y('newWindow')}
-                  </span>
-                </a>
-                <ArrowUpRight
-                  size={14}
-                  className={styles.writingArrow}
-                  aria-hidden="true"
-                />
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
     </SectionWrapper>
   );
 }

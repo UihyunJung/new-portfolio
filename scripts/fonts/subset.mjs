@@ -32,7 +32,7 @@ const hangul = ksx1001Hangul();
 // 원본에 글리프가 있는 것만 담는다. 없는 글자를 unicode-range에 넣으면
 // 브라우저가 그 글자를 찾으러 rest까지 받으러 간다.
 const siteChars = [
-  ...new Set([...basicLatin(), ...(await collectContentChars()).keys()]),
+  ...new Set([...basicLatin(), ...collectContentChars().keys()]),
 ].filter(has);
 const siteSet = new Set(siteChars);
 const restChars = hangul.filter((char) => !siteSet.has(char) && has(char));

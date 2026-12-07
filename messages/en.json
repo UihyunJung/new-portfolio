@@ -463,8 +463,7 @@
     "links": {
       "github": "GitHub",
       "linkedin": "LinkedIn"
-    },
-    "writingHeading": "From the blog"
+    }
   },
   "footer": {
     "copyright": "© {year} Uihyun Jung. All rights reserved.",
