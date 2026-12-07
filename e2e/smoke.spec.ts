@@ -80,6 +80,30 @@ test('언어 전환은 링크이고 보고 있던 섹션을 유지한다', async
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
+test('언어 전환은 문서를 통째로 다시 받는다', async ({ page }) => {
+  // 클라이언트 이동이면 `[locale]` 레이아웃이 브라우저에서 새로 마운트되어
+  // next-themes의 초기화 스크립트를 클라이언트에서 렌더링하고, React가 오류로
+  // 보고한다. 그 경고는 개발 모드에서만 나므로 여기서는 원인 쪽을 본다 —
+  // 이동 뒤에 페이지에 심어 둔 표식이 사라졌는지.
+  await page.goto('/');
+  for (const [name, lang, url] of [
+    [/Switch to English/, 'en', /\/en$/],
+    [/한국어로 전환/, 'ko', /\/$/],
+  ] as const) {
+    await page.evaluate(() => {
+      (window as unknown as { __sameDocument?: true }).__sameDocument = true;
+    });
+    await page.getByRole('link', { name }).click();
+    await expect(page).toHaveURL(url);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { __sameDocument?: true }).__sameDocument,
+      ),
+    ).toBeUndefined();
+  }
+});
+
 test('초기 로드 폰트 합계가 300KB 이하이고 rest 서브셋은 받지 않는다', async ({
   page,
 }) => {

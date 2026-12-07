@@ -49,6 +49,10 @@ npm run fonts:check   # 사이트의 모든 글자가 서브셋에 있는지 검
 - 미들웨어: `proxy.ts` (next-intl `createMiddleware`). matcher의 정규식을
   고치면 `/ko`가 `/`로 리다이렉트되는지 확인할 것(e2e에 테스트가 있다)
 - 네비게이션: `i18n/navigation.ts`의 `Link`, `useRouter`, `usePathname` 사용 (next/link 직접 사용 금지)
+- **언어 전환만은 일반 `<a>`로 문서를 다시 받는다**(`LocaleSwitcher`). 클라이언트
+  이동이면 `<html>`을 그리는 `[locale]` 레이아웃이 브라우저에서 새로 마운트되어
+  next-themes의 `<script>`를 클라이언트에서 렌더링하고 React가 오류를 낸다.
+  개발 모드에서만 보이므로 `node scripts/check-locale-switch.mjs`로 확인한다
 - 컴포넌트에서 `useTranslations()` 훅으로 번역 접근
 - **문구를 추가하면 두 파일 모두에 넣는다.** 키 개수가 어긋나면 런타임에
   키 이름이 그대로 노출된다
