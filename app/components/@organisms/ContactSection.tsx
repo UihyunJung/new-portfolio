@@ -2,7 +2,8 @@
 
 import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Copy, Check } from 'lucide-react';
+import clsx from 'clsx';
+import { Copy, Check, Download } from 'lucide-react';
 import SectionWrapper from '@components/@atoms/SectionWrapper';
 import SectionHeading from '@components/@atoms/SectionHeading';
 import { socialLinks } from '@lib/data/socialLinks';
@@ -10,7 +11,12 @@ import styles from './ContactSection.module.scss';
 
 const EMAIL = 'uihyun.jung@gmail.com';
 
-export default function ContactSection() {
+interface ContactSectionProps {
+  /** 이 로케일의 이력서 PDF 경로. 파일이 없으면 링크를 그리지 않는다. */
+  resumeHref?: string;
+}
+
+export default function ContactSection({ resumeHref }: ContactSectionProps) {
   const t = useTranslations('contact');
   const a11y = useTranslations('a11y');
   const [copied, setCopied] = useState(false);
@@ -59,6 +65,18 @@ export default function ContactSection() {
       </div>
 
       <ul className={styles.links}>
+        {resumeHref && (
+          <li>
+            <a
+              href={resumeHref}
+              download
+              className={clsx(styles.link, styles.linkProse)}
+            >
+              {t('resume')}
+              <Download size={13} aria-hidden="true" />
+            </a>
+          </li>
+        )}
         {socialLinks
           .filter((link) => link.icon !== 'email')
           .map((link) => (

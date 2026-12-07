@@ -19,26 +19,13 @@
     "greeting": "Hello",
     "name": "Uihyun Jung",
     "title": "Frontend Developer",
-    "description": "A frontend developer who prioritizes user experience above all.\nWith over 10 years of web development experience,\nI build modern web apps focused on performance and accessibility.",
-    "ctaAriaLabel": "Scroll to About section",
+    "description": "On a foundation of eight years in web publishing, markup and accessibility, I led the frontend of a global gaming platform served in 11 languages.",
     "ctaProjects": "Projects",
+    "ctaResume": "Résumé PDF",
     "ctaContact": "Get in touch",
     "specTitle": "PROFILE",
     "spec": {
       "years": "10+ years"
-    },
-    "chapters": {
-      "intro": {
-        "title": "It starts where the user stands"
-      },
-      "approach": {
-        "title": "Fast, and within everyone’s reach",
-        "body": "Performance and accessibility are not add-ons.\nMarkup that arrives complete from the server, motion that runs in CSS,\nflows checked to the end with a keyboard and a screen reader — that is the baseline."
-      },
-      "scale": {
-        "title": "Code that lasts",
-        "body": "From state-management architecture to end-to-end tests,\nI spend my time on foundations the next person can pick up without a wobble."
-      }
     }
   },
   "about": {
@@ -55,6 +42,20 @@
     "highlight3": {
       "value": "E2E",
       "label": "Test Automation Built"
+    },
+    "principles": {
+      "user": {
+        "title": "It starts where the user stands",
+        "body": "User experience comes first."
+      },
+      "reach": {
+        "title": "Fast, and within everyone’s reach",
+        "body": "Performance and accessibility are not add-ons. Markup that arrives complete from the server, motion that runs in CSS, flows checked to the end with a keyboard and a screen reader — that is the baseline."
+      },
+      "lasting": {
+        "title": "Code that lasts",
+        "body": "From state-management architecture to end-to-end tests, I spend my time on foundations the next person can pick up without a wobble."
+      }
     }
   },
   "skills": {
@@ -320,6 +321,7 @@
   "contact": {
     "heading": "Contact",
     "description": "Interested in new opportunities or collaboration? Feel free to reach out.",
+    "resume": "Résumé PDF",
     "copy": "Copy",
     "copied": "Copied",
     "links": {

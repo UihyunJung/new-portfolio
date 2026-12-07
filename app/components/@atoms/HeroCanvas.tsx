@@ -10,7 +10,7 @@ import {
 import useScrollProgress from '@hooks/useScrollProgress';
 
 interface HeroCanvasProps {
-  /** 진행률의 기준이 되는 핀 컨테이너. */
+  /** 진행률의 기준이 되는 요소. 스크롤포트를 빠져나간 만큼 리본이 풀린다. */
   subjectRef: RefObject<HTMLElement | null>;
   className?: string;
 }

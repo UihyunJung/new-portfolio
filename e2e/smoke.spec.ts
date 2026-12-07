@@ -109,3 +109,36 @@ test('초기 로드 폰트 합계가 300KB 이하이고 rest 서브셋은 받지
     `fonts: ${fonts.length}개, ${(total / 1024).toFixed(1)}KB — ${fonts.map((f) => `${f.url.split('/').pop()} ${(f.bytes / 1024).toFixed(0)}KB`).join(', ')}`,
   );
 });
+
+// 첫 화면(스크롤 0)에 무엇이 보이는지. 데스크톱은 전부, 휴대폰은 프로필
+// 패널을 뺀 전부다 — 375px 한 화면에 패널 다섯 행까지는 들어가지 않는다.
+for (const view of [
+  { name: '데스크톱', width: 1440, height: 900, spec: true },
+  { name: '휴대폰', width: 375, height: 667, spec: false },
+]) {
+  test(`히어로 첫 화면 — ${view.name}`, async ({ page }) => {
+    await page.setViewportSize({ width: view.width, height: view.height });
+    await page.goto('/');
+    // 로드 진입이 끝난 뒤의 자리를 잰다.
+    await page.waitForTimeout(2200);
+
+    const hero = await page.locator('#hero').boundingBox();
+    expect(hero!.height).toBeLessThanOrEqual(view.height * 2);
+
+    const inView = async (selector: string) => {
+      const box = await page.locator(selector).first().boundingBox();
+      return box !== null && box.y >= 0 && box.y + box.height <= view.height;
+    };
+    expect(await inView('#hero h1')).toBe(true);
+    expect(await inView('#hero [class*="role"]')).toBe(true);
+    expect(await inView('#hero [class*="description"]')).toBe(true);
+    expect(await inView('#hero [class*="actions"]')).toBe(true);
+    if (view.spec) {
+      await expect(page.locator('#hero dl > div')).toHaveCount(5);
+      expect(await inView('#hero [class*="spec"]')).toBe(true);
+    }
+    await page.screenshot({
+      path: `test-results/shots/hero-${view.width}.png`,
+    });
+  });
+}
