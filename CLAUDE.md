@@ -129,7 +129,12 @@ npm run fonts:check   # 사이트의 모든 글자가 서브셋에 있는지 검
 
 정적 데이터는 `app/lib/data/`에 TypeScript 인터페이스와 함께 정의 —
 `skills.ts`, `projects.ts`, `publishing.ts`, `experience.ts`,
-`socialLinks.ts`, `writing.ts`.
+`socialLinks.ts`.
+
+Contact의 블로그 글은 정적 데이터가 아니다. `app/lib/writing.ts`가 블로그 RSS의
+최신 세 개를 읽고(한 시간마다 다시 굽는 ISR), 피드를 못 읽으면 그 블록을
+그리지 않는다. 새 글이 올라오면 `npm run fonts:subset`을 돌려 제목의 글자를
+서브셋에 넣어 둔다 — 안 돌려도 깨지지는 않고 rest 서브셋이 받는다.
 
 프로젝트는 `results`(셀 수 있는 결과)와 `highlights`(구현)를 가른다. 화면에서
 RESULTS가 항상 HIGHLIGHTS 위에 온다. 수치가 없는 성과에는 `value`를 두지

@@ -43,17 +43,20 @@
       <h2>기술</h2>
       <dl class="skills">
         <dt>Frontend</dt>
-        <dd>React · Next.js · TypeScript · JavaScript · HTML5 · jQuery</dd>
+        <dd>React · Next.js (App Router) · TypeScript · JavaScript · HTML5</dd>
         <dt>상태 · 데이터</dt>
-        <dd>Jotai · TanStack Query · Recoil · SWR</dd>
+        <dd>Jotai · TanStack Query · Recoil · SWR · WebSocket</dd>
         <dt>스타일 · 접근성</dt>
-        <dd>SCSS Modules · SCSS / Sass · 반응형 웹 · 웹 접근성</dd>
+        <dd>
+          SCSS Modules · CSS Modules · 반응형 웹 · 크로스 브라우징 · WCAG 2.1 AA
+        </dd>
         <dt>테스트</dt>
         <dd>Playwright · Vitest · Jest · Testing Library</dd>
-        <dt>라이브러리</dt>
-        <dd>next-intl · WebSocket · Motion / React · react-hook-form · Zod</dd>
-        <dt>도구</dt>
-        <dd>Git · Docker · Vercel · Storybook · Gulp · ESLint · Prettier</dd>
+        <dt>i18n · 도구</dt>
+        <dd>
+          next-intl · Storybook · Git · Docker · GitHub Actions · GitLab CI ·
+          Vercel
+        </dd>
       </dl>
     </section>
 
@@ -74,14 +77,29 @@
         <div class="sub">
           <h4>로비 프론트엔드 v2 리아키텍처링 <span>프로젝트 리드</span></h4>
           <ul>
-            <li>v1에서 전역 상태와 서버 데이터가 뒤섞여 커진 변경 비용, 배포 전에 번역 누락과 회귀 버그를 잡을 장치의 부재를 해소하는 재설계를 주도</li>
-            <li>Jotai + TanStack Query로 클라이언트 상태와 서버 상태를 분리하고 캐시 전략을 정립 (Recoil → Jotai, SWR → TanStack Query)</li>
-            <li>next-intl 기반 11개 언어 i18n 파이프라인 — 코드에서 번역 키를 스캔해 번역 시트와 동기화, 지원 언어 10 → 11개 확장</li>
-            <li>WebSocket 실시간 게임 상태 동기화와 자동 재연결</li>
-            <li>쿠키 세션 기반 인증으로 전환, API 프록시의 Origin 검증과 탭 간 세션 동기화</li>
-            <li>Playwright E2E 27개 시나리오(스펙 11개, 브라우저 4종 구성)와 Vitest 유닛 테스트 약 300개(40개 파일) 체계 수립, 커버리지 임계값 미달 시 실패 처리</li>
+            <li>
+              v1의 기술 부채를 해소하고 성능·확장성·테스트 기반을 개선하기 위한
+              재설계를 주도
+            </li>
+            <li>
+              Jotai + TanStack Query로 클라이언트 상태와 서버 상태를 분리하고
+              캐시 전략을 정립
+            </li>
+            <li>
+              next-intl 기반 11개 언어 i18n 파이프라인 구축, 번역 키 스캔과
+              번역 시트 동기화 스크립트 운영
+            </li>
+            <li>WebSocket 실시간 게임 상태 동기화와 자동 재연결 로직 구현</li>
+            <li>
+              Playwright E2E 27개 시나리오(크로스 브라우저 4종 구성)와 Vitest
+              유닛 테스트 약 300개(40개 파일) 체계를 수립
+            </li>
           </ul>
-          <p class="stack"><b>STACK</b>Next.js 16 · React 19 · TypeScript · Jotai · TanStack Query · SCSS Modules · next-intl · Motion / React · WebSocket · Playwright · Vitest</p>
+          <p class="stack">
+            <b>STACK</b>Next.js 16 · React 19 · TypeScript · Jotai · TanStack
+            Query · SCSS Modules · next-intl · Motion · WebSocket · Playwright ·
+            Vitest
+          </p>
         </div>
 
         <div class="sub">
@@ -89,14 +107,17 @@
           <ul>
             <li>인게임 설정·내역 화면 등 기능 개발과 운영을 담당</li>
           </ul>
-          <p class="stack"><b>STACK</b>Next.js 14 · React 18 · Recoil · SWR · next-auth</p>
+          <p class="stack">
+            <b>STACK</b>Next.js 14 · React 18 · TypeScript · Recoil · SWR · SCSS
+            Modules · next-intl · next-auth · WebSocket · Storybook
+          </p>
         </div>
       </article>
 
       <article class="job">
         <div class="job-head">
           <h3>(주)다름</h3>
-          <span class="role">Web Publisher (팀 리드)</span>
+          <span class="role">Web Publisher · 팀 리드</span>
           <span class="period">2017.12 – 2023.09 (5년 10개월)</span>
         </div>
         <p>4인 퍼블리싱 팀을 리드하며 기업·기관 웹사이트와 서비스 UI를 퍼블리싱.</p>
@@ -119,7 +140,7 @@
           </li>
         </ul>
         <p class="stack">
-          <b>STACK</b>HTML5 · CSS3 · SCSS / Sass · JavaScript · jQuery · Gulp · Web Accessibility
+          <b>STACK</b>HTML5 · CSS3 · SCSS/Sass · JavaScript · jQuery · Gulp
         </p>
       </article>
 
@@ -160,14 +181,21 @@
           <span class="meta">크롬 확장 프로그램 · 풀스택 개발 · 누적 설치 789회</span>
         </div>
         <ul>
-            <li>Google Maps 리뷰를 AI로 요약·분석하는 크롬 확장 프로그램. 기획부터 결제, 스토어 출시까지 혼자 완성</li>
-            <li>Chrome Web Store 정식 출시, Paddle 구독 결제와 무료 티어 일일 한도를 갖춘 유료 서비스로 운영</li>
-            <li>Google Maps DOM 구조 변경에 대비한 리뷰 스크레이퍼와 Vitest 픽스처 테스트</li>
-            <li>Cloudflare Workers + Supabase + Gemini API 분석 파이프라인, 레이트 리밋과 사용량 추적</li>
-            <li>Paddle Billing 구독, 프리미엄 권한 검증, 90일 분석 히스토리</li>
+          <li>
+            Google Maps 리뷰를 AI로 요약·분석하는 확장 프로그램. 기획부터 결제,
+            Chrome Web Store 출시까지 1인 개발
+          </li>
+          <li>DOM 구조 변경에 대비한 리뷰 스크레이퍼와 Vitest 픽스처 테스트 작성</li>
+          <li>
+            Cloudflare Workers + Supabase + Gemini API 분석 파이프라인, 레이트
+            리밋과 사용량 추적 구현
+          </li>
+          <li>Paddle Billing 구독 결제, 무료 티어 일일 한도, 90일 분석 히스토리 구현</li>
         </ul>
-        <p class="stack"><b>STACK</b>Chrome MV3 · TypeScript · Vite · Vitest · Cloudflare Workers · Supabase · Gemini API · Paddle Billing</p>
-        <p class="stack"><b>METHOD</b>Claude Code와 페어 프로그래밍. 요구사항과 제약을 정의하고 설계 결정을 검토하는 역할</p>
+        <p class="stack">
+          <b>STACK</b>Chrome MV3 · TypeScript · Vite · Vitest · Cloudflare
+          Workers · Supabase · Gemini API · Paddle Billing · Claude Code
+        </p>
       </article>
 
       <article class="job">
@@ -176,13 +204,17 @@
           <span class="meta">크롬 확장 프로그램 · 풀스택 개발</span>
         </div>
         <ul>
-            <li>주식 물타기 평균단가를 계산하는 크롬 확장 프로그램. 8개 언어와 구독 결제를 갖춰 Chrome Web Store에 정식 출시</li>
-            <li>8개 언어(EN/KO/JA/ZH-CN/ZH-TW/DE/ES/PT) 지원, 다크모드 자동 대응, Pro 구독으로 7개 통화 추가 제공</li>
-            <li>의존성 없는 Vanilla JS + Vite 경량 확장, Vercel Serverless + Upstash Redis 구독 상태 검증 백엔드</li>
-            <li>Paddle Billing(Merchant of Record) 연동</li>
+          <li>주식 물타기 평균단가 계산 확장 프로그램. 8개 언어 지원, 다크모드 자동 대응</li>
+          <li>
+            의존성 없는 Vanilla JS + Vite 경량 구조, Vercel Serverless + Upstash
+            Redis 구독 검증 백엔드
+          </li>
+          <li>Paddle Billing 연동, Pro 구독 시 7개 통화 추가 제공</li>
         </ul>
-        <p class="stack"><b>STACK</b>Chrome MV3 · Vanilla JS · Vite · Vercel Serverless · Upstash Redis · Paddle Billing</p>
-        <p class="stack"><b>METHOD</b>Claude Code 활용 1인 개발</p>
+        <p class="stack">
+          <b>STACK</b>Chrome MV3 · Vanilla JS · Vite · Vercel Serverless ·
+          Upstash Redis · Paddle Billing · Claude Code
+        </p>
       </article>
 
       <article class="job">
@@ -191,12 +223,17 @@
           <span class="meta">noopdaa.com · 풀스택 개발</span>
         </div>
         <ul>
-            <li>직접 운영 중인 블로그 플랫폼. 공개 블로그와 관리자 대시보드를 Turborepo 모노레포로 분리</li>
-            <li>블로그 앱, 어드민 앱, 공유 패키지(DB, UI, Config) 구조로 타입과 UI 재사용</li>
-            <li>Supabase RLS 정책 기반 보안 모델, DB 트리거로 조회수 집계와 프로필 자동 생성</li>
-            <li>방문자 분석 대시보드(디바이스, 브라우저, 리퍼러) Recharts 시각화</li>
+          <li>
+            직접 운영 중인 블로그 플랫폼. Turborepo 모노레포로 블로그 앱, 어드민
+            대시보드, 공유 패키지 분리
+          </li>
+          <li>Supabase RLS 기반 보안 모델, DB 트리거로 조회수 집계와 프로필 자동 생성</li>
+          <li>방문자 분석 대시보드(디바이스·브라우저·리퍼러)를 Recharts로 시각화</li>
         </ul>
-        <p class="stack"><b>STACK</b>Next.js 16 · React 19 · TypeScript · Turborepo · Supabase · TailwindCSS · Recharts · Zod · Resend</p>
+        <p class="stack">
+          <b>STACK</b>Next.js 16 · React 19 · TypeScript · Turborepo · Supabase ·
+          TailwindCSS · Recharts · Zod · Resend
+        </p>
       </article>
     </section>
 

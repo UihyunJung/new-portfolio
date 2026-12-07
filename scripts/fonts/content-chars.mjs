@@ -49,8 +49,36 @@ function sourceStrings(file, out) {
   visit(source);
 }
 
-/** @returns {Map<string, string>} 문자 → 처음 발견된 파일(검사 보고용) */
-export function collectContentChars() {
+// Contact의 블로그 글 제목은 빌드 때가 아니라 RSS에서 온다(app/lib/writing.ts).
+// 지금 피드에 있는 최신 글의 제목을 함께 센다. 이 표시로 시작하는 출처는
+// 저장소 밖의 글자라, 검사는 실패가 아니라 경고로 다룬다.
+export const FEED_SOURCE = 'RSS';
+const FEED_URL = 'https://noopdaa.com/rss.xml';
+const FEED_ITEMS = 3;
+
+async function feedTitles() {
+  try {
+    const response = await fetch(FEED_URL, {
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const xml = await response.text();
+    return [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/g)]
+      .slice(0, FEED_ITEMS)
+      .map(
+        ([, item]) => /<title[^>]*>([\s\S]*?)<\/title>/.exec(item)?.[1] ?? '',
+      )
+      .map((title) => title.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1'));
+  } catch (error) {
+    console.warn(
+      `블로그 피드를 읽지 못했다(${error.message}). 글 제목 없이 진행한다.`,
+    );
+    return [];
+  }
+}
+
+/** @returns {Promise<Map<string, string>>} 문자 → 처음 발견된 곳(검사 보고용) */
+export async function collectContentChars() {
   const seen = new Map();
   const add = (strings, file) => {
     for (const text of strings)
@@ -68,5 +96,8 @@ export function collectContentChars() {
     sourceStrings(file, strings);
     add(strings, file);
   }
+  for (const title of await feedTitles())
+    for (const char of title)
+      if (!seen.has(char)) seen.set(char, `${FEED_SOURCE}: ${title}`);
   return seen;
 }
