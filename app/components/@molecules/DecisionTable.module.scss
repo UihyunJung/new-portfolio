@@ -1,0 +1,135 @@
+@use '../../assets/styles/@utilities/mixins' as *;
+
+// 헤어라인으로만 나눈 표. 칸막이 세로선도, 줄무늬 배경도 없다.
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+
+  th,
+  td {
+    padding-block: var(--space-2xs);
+    padding-inline-end: var(--space-sm);
+    vertical-align: top;
+    text-align: start;
+  }
+
+  thead th {
+    @include label;
+    padding-block-start: 0;
+    border-block-end: var(--rule-hair) solid var(--color-rule-2);
+  }
+
+  // "영역"과 "바꾼 이유"는 로케일 문구다. mono 라벨의 자간과 대문자 변환은
+  // 라틴 토큰(v1, v2)에만 맞아서, 이 둘은 문장용 라벨로 받는다.
+  thead th:first-child,
+  thead th:last-child {
+    @include label-prose;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  tbody tr + tr > * {
+    border-block-start: var(--rule-hair) solid var(--color-rule);
+  }
+
+  // 행 머리(영역). 내용 셀과는 굵기로 구분한다.
+  tbody th {
+    font-weight: var(--weight-semibold);
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+}
+
+// 기술 이름은 mono. 떠난 쪽은 흐리고 온 쪽은 진하다 — 방향이 읽힌다.
+.from,
+.to {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.from {
+  color: var(--color-muted);
+}
+
+.to {
+  color: var(--color-ink);
+  font-weight: var(--weight-medium);
+}
+
+.why {
+  color: var(--color-ink-2);
+  text-wrap: pretty;
+}
+
+// md부터 열 폭을 잡는다. 이유 열이 남는 폭을 전부 가진다.
+@include md {
+  .from,
+  .to {
+    white-space: nowrap;
+  }
+
+  .why {
+    inline-size: 52%;
+  }
+}
+
+// 좁은 화면: 행을 세로로 쌓는다. 네 열을 375px에 나란히 두면 이유 열이
+// 한 줄에 두세 글자가 되거나 표가 가로로 넘친다. display를 바꾸면 표 의미가
+// 접근성 트리에서 빠지는 브라우저가 있어, 셀마다 열 이름을 눈에 보이게
+// 다시 붙인다.
+@media (width < 48rem) {
+  .table {
+    thead {
+      @include visually-hidden;
+    }
+
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+    }
+
+    tbody tr {
+      padding-block: var(--space-2xs);
+    }
+
+    tbody tr + tr {
+      border-block-start: var(--rule-hair) solid var(--color-rule);
+    }
+
+    tbody tr + tr > * {
+      border-block-start: none;
+    }
+
+    th,
+    td {
+      padding-block: var(--space-3xs);
+      padding-inline-end: 0;
+    }
+
+    td {
+      display: grid;
+      grid-template-columns: 4rem minmax(0, 1fr);
+      gap: var(--space-2xs);
+      align-items: baseline;
+    }
+
+    td::before {
+      content: attr(data-label);
+      @include label;
+    }
+  }
+
+  // 한글 열 이름("바꾼 이유")에는 자간·대문자 변환이 맞지 않는다. 위의
+  // `td::before`를 이기려면 같은 깊이로 써야 한다.
+  .table .why::before {
+    @include label-prose;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+  }
+}

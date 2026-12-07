@@ -164,3 +164,53 @@ for (const { path, lang } of LOCALES) {
     );
   });
 }
+
+test('프로젝트는 다섯 개이고 성과가 구현 목록보다 위에 있다', async ({
+  page,
+}) => {
+  await page.goto('/');
+  // 고객사 원장 안에도 <details>가 있어 목록의 직계만 센다.
+  const items = page.locator('#projects ol > li > details');
+  await expect(items).toHaveCount(5);
+  // 첫 항목(로비)만 열려 있다.
+  await expect(items.first()).toHaveAttribute('open', '');
+
+  for (let i = 0; i < 5; i++) {
+    const item = items.nth(i);
+    // 접힌 상태에서도 성과 한 줄이 summary 안에 있다.
+    await expect(
+      item.locator(':scope > summary [class*="opener"]'),
+    ).not.toBeEmpty();
+
+    const order = await item.evaluate((el) => {
+      const heads = [...el.querySelectorAll('h4')].map((h) =>
+        (h.textContent ?? '').trim(),
+      );
+      return {
+        results: heads.findIndex((text) => text.startsWith('RESULTS')),
+        highlights: heads.findIndex((text) => text.startsWith('HIGHLIGHTS')),
+      };
+    });
+    expect(order.results).toBeGreaterThanOrEqual(0);
+    expect(order.highlights).toBeGreaterThan(order.results);
+  }
+});
+
+test('프로젝트 아코디언은 키보드로 열고 닫는다', async ({ page }) => {
+  await page.goto('/');
+  const second = page.locator('#projects ol > li > details').nth(1);
+  await second.locator(':scope > summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(second).toHaveAttribute('open', '');
+  await page.keyboard.press('Space');
+  await expect(second).not.toHaveAttribute('open', '');
+});
+
+for (const { path, lang } of LOCALES) {
+  test(`CI 통합을 주장하는 문구가 없다 — ${lang}`, async ({ page }) => {
+    await page.goto(path);
+    const text = await page.locator('body').innerText();
+    expect(text).not.toMatch(/CI\s*파이프라인|CI\s*pipeline|CI에\s*통합/i);
+    expect(text).not.toMatch(/into CI|CI integration/i);
+  });
+}
