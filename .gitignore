@@ -47,3 +47,6 @@ next-env.d.ts
 # playwright
 /test-results/
 /playwright-report/
+
+# 이력서 조판용 증명사진 — PDF에만 들어가고 저장소에는 넣지 않는다
+/scripts/resume/photo.jpg

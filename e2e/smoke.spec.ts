@@ -142,3 +142,25 @@ for (const view of [
     });
   });
 }
+
+for (const { path, lang } of LOCALES) {
+  test(`이력서 링크는 ${lang} PDF를 내려받는다`, async ({ page, request }) => {
+    await page.goto(path);
+    const href = `/resume/uihyun-jung-${lang}.pdf`;
+    // 히어로와 Contact 두 곳.
+    const links = page.locator(`a[download][href="${href}"]`);
+    await expect(links).toHaveCount(2);
+
+    const response = await request.get(href);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('pdf');
+
+    // 키보드로 닿고, Enter가 다운로드를 시작한다.
+    await links.first().focus();
+    const download = page.waitForEvent('download');
+    await page.keyboard.press('Enter');
+    expect((await download).suggestedFilename()).toBe(
+      `uihyun-jung-${lang}.pdf`,
+    );
+  });
+}
