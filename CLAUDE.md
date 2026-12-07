@@ -12,9 +12,14 @@ npm run dev        # 개발 서버 (localhost:3000)
 npm run build      # 프로덕션 빌드 + 타입 체크
 npm run lint       # ESLint
 npm run start      # 프로덕션 서버
+npm run typecheck  # tsc --noEmit
+npm run test:e2e   # Playwright 스모크 테스트 (먼저 npm run build)
+npm run fonts:subset  # Wanted Sans 서브셋 다시 굽기 (문구를 고친 뒤)
+npm run fonts:check   # 사이트의 모든 글자가 서브셋에 있는지 검사
 ```
 
-테스트 프레임워크는 아직 미설정. 빌드(`npm run build`)가 타입 체크를 겸한다.
+테스트는 Playwright 스모크 테스트(`e2e/`)뿐이다. **프로덕션 빌드를 상대로
+돈다** — `npm run build`를 먼저 돌릴 것. 유닛 테스트 프레임워크는 없다.
 패키지 매니저는 npm 하나만 쓴다 — 락파일이 둘이면 의존성 트리가 갈린다.
 
 ## Branches & Deploy
@@ -35,12 +40,21 @@ npm run start      # 프로덕션 서버
 ### i18n (next-intl)
 
 - 지원 언어: `ko`(기본), `en` — `i18n/routing.ts`에서 설정
+- **URL**: 한국어는 `/`, 영어는 `/en`(`localePrefix: 'as-needed'`). 브라우저
+  언어 감지는 꺼져 있어 `/`는 누구에게나 한국어다. 두 페이지는 빌드 때
+  정적으로 생성된다(`generateStaticParams` + `setRequestLocale`)
+- hreflang·canonical·og:locale·JSON-LD는 `app/[locale]/layout.tsx`가, sitemap은
+  `app/sitemap.ts`가 로케일별로 낸다
 - 메시지 파일: `messages/ko.json`, `messages/en.json`
-- 미들웨어: `proxy.ts` (next-intl `createMiddleware`)
+- 미들웨어: `proxy.ts` (next-intl `createMiddleware`). matcher의 정규식을
+  고치면 `/ko`가 `/`로 리다이렉트되는지 확인할 것(e2e에 테스트가 있다)
 - 네비게이션: `i18n/navigation.ts`의 `Link`, `useRouter`, `usePathname` 사용 (next/link 직접 사용 금지)
 - 컴포넌트에서 `useTranslations()` 훅으로 번역 접근
 - **문구를 추가하면 두 파일 모두에 넣는다.** 키 개수가 어긋나면 런타임에
   키 이름이 그대로 노출된다
+- **문구를 고친 뒤에는 `npm run fonts:subset`을 돌린다.** 한글 폰트가 사이트에
+  쓰인 글자만 담고 있어서, 새 글자가 생기면 그 글자 하나 때문에 250KB짜리
+  나머지 서브셋을 받게 된다
 
 ### 테마
 
@@ -55,7 +69,8 @@ npm run start      # 프로덕션 서버
 
 - `@atoms/` — HeroCanvas, ScrollToTop, SectionHeading, SectionWrapper,
   SplitText, StatValue
-- `@molecules/` — ExperienceCard, ProjectCard, ProjectShots, PublishingLedger
+- `@molecules/` — DecisionTable, ExperienceCard, LobbyArchitecture, ProjectCard,
+  ProjectShots, PublishingLedger
 - `@organisms/` — Hero / About / Skills / Experience / Projects / Contact 섹션
 - `@layout/` — Header, Footer, ThemeProvider, ThemeToggle, LocaleSwitcher
 
@@ -98,14 +113,27 @@ npm run start      # 프로덕션 서버
 
 유일한 JS 스크롤 모션은 히어로의 `HeroCanvas`(`useScrollProgress` +
 `app/lib/ribbon.ts`)다. 스크롤 진행률·시간·커서로 그리는 rAF 루프가 있지만
-히어로가 화면에 있을 때만 돌고, 핀 여부는 CSS 가드의 계산값을 읽는다.
-히어로 핀 스테이지의 규칙(contain 범위, both/forwards, pointer-events)은 `HeroSection.module.scss` 헤더 주석에 있다.
+히어로가 화면에 있을 때만 돌고, 페이지 로드가 끝나 브라우저가 한가해진 뒤에
+시작하며, 좁은 화면에서는 선을 덜 그린다. 이 셋을 되돌리면 휴대폰에서 메인
+스레드가 막힌다.
+
+히어로는 한 화면이다. 500svh 동안 네 장면을 넘기던 핀 스테이지는 걷어냈고
+(이유는 `HeroSection.module.scss` 머리말에), 그 장면의 문장들은 About의 세
+열로 옮겼다.
 
 ### 데이터
 
 정적 데이터는 `app/lib/data/`에 TypeScript 인터페이스와 함께 정의 —
 `skills.ts`, `projects.ts`, `publishing.ts`, `experience.ts`,
-`socialLinks.ts`.
+`socialLinks.ts`, `writing.ts`.
+
+프로젝트는 `results`(셀 수 있는 결과)와 `highlights`(구현)를 가른다. 화면에서
+RESULTS가 항상 HIGHLIGHTS 위에 온다. 수치가 없는 성과에는 `value`를 두지
+않는다 — 숫자처럼 보이는 것을 지어 세우지 않는다.
+
+그 밖에 `app/lib/resume.ts`(이력서 PDF가 있는 로케일에만 링크를 낸다),
+`app/lib/og.tsx`(로케일별 공유 이미지)가 있다. 이력서 PDF의 원본은
+`scripts/resume/`의 HTML이고 `node scripts/resume/build.mjs`로 다시 낸다.
 
 번역이 필요한 문자열은 데이터 파일이 아니라 메시지 파일에 둔다. 데이터
 파일은 키와 번역하지 않는 값(기간, 이미지 크기, 기술 이름)만 갖는다.
@@ -113,8 +141,8 @@ npm run start      # 프로덕션 서버
 ### 훅
 
 `useActiveSection`(스크롤 위치 → 활성 섹션), `useMagnetic`(자석 CTA),
-`usePointerField`(커서 스포트라이트), `useScrollProgress`(핀 컨테이너 진행률
-→ 캔버스). 뒤의 셋은 React 상태를 쓰지 않아 리렌더를 일으키지 않는다.
+`usePointerField`(커서 스포트라이트), `useScrollProgress`(히어로가 스크롤포트를
+빠져나간 정도 → 캔버스). 뒤의 셋은 React 상태를 쓰지 않아 리렌더를 일으키지 않는다.
 
 ### 이미지
 
@@ -130,6 +158,8 @@ npm run start      # 프로덕션 서버
 - **장식용 아이콘**: `aria-hidden="true"` 필수
 - **className 조합**: `clsx` 사용
 - **폰트**: Wanted Sans 가변폰트(`next/font/local`) + Space Grotesk ·
-  JetBrains Mono(`next/font/google`)
+  JetBrains Mono(`next/font/google`). Wanted Sans는 서브셋 두 파일이다 —
+  사이트 글자만 담아 preload하는 site와 KS X 1001의 나머지인 rest.
+  `app/fonts/wantedSans.generated.ts`는 생성 파일이라 직접 고치지 않는다
 - **주석은 한국어로 쓴다.** 코드가 이미 말하는 것은 적지 않고, 왜 그렇게
   했는지와 되돌리면 안 되는 이유를 적는다
