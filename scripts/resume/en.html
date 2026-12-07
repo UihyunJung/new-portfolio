@@ -44,21 +44,17 @@
       <h2>SKILLS</h2>
       <dl class="skills">
         <dt>Frontend</dt>
-        <dd>React · Next.js (App Router) · TypeScript · JavaScript · HTML5</dd>
+        <dd>React · Next.js · TypeScript · JavaScript · HTML5 · jQuery</dd>
         <dt>State &amp; Data</dt>
-        <dd>Jotai · TanStack Query · Recoil · SWR · WebSocket</dd>
+        <dd>Jotai · TanStack Query · Recoil · SWR</dd>
         <dt>Styling &amp; A11y</dt>
-        <dd>
-          SCSS Modules · CSS Modules · Responsive design · Cross-browser · WCAG
-          2.1 AA
-        </dd>
+        <dd>SCSS Modules · SCSS / Sass · Responsive Design · Web Accessibility</dd>
         <dt>Testing</dt>
         <dd>Playwright · Vitest · Jest · Testing Library</dd>
-        <dt>i18n &amp; Tools</dt>
-        <dd>
-          next-intl · Storybook · Git · Docker · GitHub Actions · GitLab CI ·
-          Vercel
-        </dd>
+        <dt>Libraries</dt>
+        <dd>next-intl · WebSocket · Motion / React · react-hook-form · Zod</dd>
+        <dt>Tools</dt>
+        <dd>Git · Docker · Vercel · Storybook · Gulp · ESLint · Prettier</dd>
       </dl>
     </section>
 
@@ -80,54 +76,29 @@
         <div class="sub">
           <h4>Lobby Frontend v2 — Re-architecture <span>Project Lead</span></h4>
           <ul>
-            <li>
-              Drove the redesign to pay down v1 technical debt and improve
-              performance, scalability and test coverage
-            </li>
-            <li>
-              Separated client and server state with Jotai and TanStack Query
-              and defined the caching strategy
-            </li>
-            <li>
-              Built an 11-language i18n pipeline on next-intl, with scripts
-              that scan translation keys and sync them with the translation
-              sheet
-            </li>
-            <li>
-              Implemented real-time game state sync over WebSocket with
-              automatic reconnection
-            </li>
-            <li>
-              Established testing with 27 Playwright E2E scenarios across four
-              browser projects and about 300 Vitest unit tests in 40 files
-            </li>
+            <li>Drove the redesign after v1 left global state and server data entangled, making changes expensive, with little in place to catch missing translations and regressions before release</li>
+            <li>Separated client and server state with Jotai and TanStack Query and defined the caching strategy (Recoil → Jotai, SWR → TanStack Query)</li>
+            <li>11-language i18n pipeline on next-intl — translation keys are scanned from the code and synced with the translation sheet; supported languages grew from 10 to 11</li>
+            <li>Real-time game state sync over WebSocket with automatic reconnection</li>
+            <li>Moved to cookie-session authentication, with Origin checks in the API proxy and cross-tab session sync</li>
+            <li>Established testing with 27 Playwright E2E scenarios (11 specs, configured for four browsers) and about 300 Vitest unit tests in 40 files, failing the run when coverage drops below the threshold</li>
           </ul>
-          <p class="stack">
-            <b>STACK</b>Next.js 16 · React 19 · TypeScript · Jotai · TanStack
-            Query · SCSS Modules · next-intl · Motion · WebSocket · Playwright ·
-            Vitest
-          </p>
+          <p class="stack"><b>STACK</b>Next.js 16 · React 19 · TypeScript · Jotai · TanStack Query · SCSS Modules · next-intl · Motion / React · WebSocket · Playwright · Vitest</p>
         </div>
 
         <div class="sub">
           <h4>Lobby Frontend v1 <span>Frontend Developer</span></h4>
           <ul>
-            <li>
-              Developed and maintained features such as in-game settings and
-              history screens
-            </li>
+            <li>Developed and maintained features such as in-game settings and history screens</li>
           </ul>
-          <p class="stack">
-            <b>STACK</b>Next.js 14 · React 18 · TypeScript · Recoil · SWR · SCSS
-            Modules · next-intl · next-auth · WebSocket · Storybook
-          </p>
+          <p class="stack"><b>STACK</b>Next.js 14 · React 18 · Recoil · SWR · next-auth</p>
         </div>
       </article>
 
       <article class="job">
         <div class="job-head">
           <h3>Dareum</h3>
-          <span class="role">Web Publisher · Team Lead</span>
+          <span class="role">Web Publisher (Team Lead)</span>
           <span class="period">Dec 2017 – Sep 2023</span>
         </div>
         <p>
@@ -154,7 +125,7 @@
           </li>
         </ul>
         <p class="stack">
-          <b>STACK</b>HTML5 · CSS3 · SCSS/Sass · JavaScript · jQuery · Gulp
+          <b>STACK</b>HTML5 · CSS3 · SCSS / Sass · JavaScript · jQuery · Gulp · Web Accessibility
         </p>
       </article>
 
@@ -193,27 +164,14 @@
           <span class="meta">Chrome extension · Full-stack · 789 installs</span>
         </div>
         <ul>
-          <li>
-            AI-powered summary and analysis of Google Maps reviews; built solo
-            from planning to billing and Chrome Web Store release
-          </li>
-          <li>
-            Wrote a review scraper resilient to DOM changes, covered by Vitest
-            fixture tests
-          </li>
-          <li>
-            Built the analysis pipeline on Cloudflare Workers, Supabase and the
-            Gemini API with rate limiting and usage tracking
-          </li>
-          <li>
-            Implemented Paddle Billing subscriptions, a daily free-tier quota
-            and 90-day analysis history
-          </li>
+            <li>A Chrome extension that summarizes and analyzes Google Maps reviews with AI, built solo from planning through billing to store release</li>
+            <li>Released on the Chrome Web Store and operated as a paid service with Paddle subscriptions and a daily free-tier quota</li>
+            <li>A review scraper built to survive Google Maps DOM changes, covered by Vitest fixture tests</li>
+            <li>Analysis pipeline on Cloudflare Workers, Supabase and the Gemini API, with rate limiting and usage tracking</li>
+            <li>Paddle Billing subscriptions, premium entitlement checks and 90-day analysis history</li>
         </ul>
-        <p class="stack">
-          <b>STACK</b>Chrome MV3 · TypeScript · Vite · Vitest · Cloudflare
-          Workers · Supabase · Gemini API · Paddle Billing · Claude Code
-        </p>
+        <p class="stack"><b>STACK</b>Chrome MV3 · TypeScript · Vite · Vitest · Cloudflare Workers · Supabase · Gemini API · Paddle Billing</p>
+        <p class="stack"><b>METHOD</b>Pair programming with Claude Code; defined the requirements and constraints and reviewed the design decisions</p>
       </article>
 
       <article class="job">
@@ -222,23 +180,13 @@
           <span class="meta">Chrome extension · Full-stack</span>
         </div>
         <ul>
-          <li>
-            Average-down cost calculator for stock investors with 8 languages
-            and automatic dark mode
-          </li>
-          <li>
-            Dependency-free Vanilla JS and Vite build; subscription
-            verification backend on Vercel Serverless and Upstash Redis
-          </li>
-          <li>
-            Integrated Paddle Billing; the Pro plan unlocks seven additional
-            currencies
-          </li>
+            <li>A Chrome extension that calculates the average cost when averaging down on a stock, released on the Chrome Web Store with 8 languages and subscription billing</li>
+            <li>8 languages (EN/KO/JA/ZH-CN/ZH-TW/DE/ES/PT) with automatic dark mode; the Pro subscription adds 7 currencies</li>
+            <li>A lightweight, dependency-free extension in Vanilla JS and Vite, with a subscription verification backend on Vercel Serverless and Upstash Redis</li>
+            <li>Paddle Billing (Merchant of Record) integration</li>
         </ul>
-        <p class="stack">
-          <b>STACK</b>Chrome MV3 · Vanilla JS · Vite · Vercel Serverless ·
-          Upstash Redis · Paddle Billing · Claude Code
-        </p>
+        <p class="stack"><b>STACK</b>Chrome MV3 · Vanilla JS · Vite · Vercel Serverless · Upstash Redis · Paddle Billing</p>
+        <p class="stack"><b>METHOD</b>Solo development using Claude Code</p>
       </article>
 
       <article class="job">
@@ -247,23 +195,12 @@
           <span class="meta">noopdaa.com · Full-stack</span>
         </div>
         <ul>
-          <li>
-            Self-operated blog platform; Turborepo monorepo separating the blog
-            app, admin dashboard and shared packages
-          </li>
-          <li>
-            Supabase RLS security model with database triggers for view counts
-            and automatic profile creation
-          </li>
-          <li>
-            Visitor analytics dashboard (device, browser, referrer) visualized
-            with Recharts
-          </li>
+            <li>A blog platform I run myself; the public blog and the admin dashboard are separate apps in a Turborepo monorepo</li>
+            <li>Types and UI shared across a blog app, an admin app and shared packages (DB, UI, Config)</li>
+            <li>Security model built on Supabase RLS policies, with database triggers for view counts and automatic profile creation</li>
+            <li>Visitor analytics dashboard (device, browser, referrer) visualized with Recharts</li>
         </ul>
-        <p class="stack">
-          <b>STACK</b>Next.js 16 · React 19 · TypeScript · Turborepo · Supabase ·
-          TailwindCSS · Recharts · Zod · Resend
-        </p>
+        <p class="stack"><b>STACK</b>Next.js 16 · React 19 · TypeScript · Turborepo · Supabase · TailwindCSS · Recharts · Zod · Resend</p>
       </article>
     </section>
 

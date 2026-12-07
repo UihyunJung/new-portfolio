@@ -463,7 +463,8 @@
     "links": {
       "github": "GitHub",
       "linkedin": "LinkedIn"
-    }
+    },
+    "writingHeading": "블로그 글"
   },
   "footer": {
     "copyright": "© {year} 정의현. All rights reserved.",

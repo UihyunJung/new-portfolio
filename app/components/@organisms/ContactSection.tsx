@@ -102,16 +102,34 @@ export default function ContactSection({ resumeHref }: ContactSectionProps) {
           ))}
       </ul>
 
-      {/* 직접 쓴 글. 블로그가 한국어라 제목은 두 언어판 모두 원제이고,
-          영어판에서도 리더가 한국어로 읽도록 lang을 붙인다. "새 창" 안내는
-          페이지의 언어로 되돌린다. */}
-      <section className={styles.writing} aria-labelledby="writing-label">
-        <h3 id="writing-label" className={styles.writingKey}>
-          WRITING
-        </h3>
-        <ul className={styles.writingList}>
-          {writing.map((post) => (
-            <li key={post.href}>
+      {/* 직접 쓴 글. 연락 수단이 아니라 읽을거리라 위의 링크 줄과 한 묶음으로
+          보이면 안 된다 — 프로젝트·경력 목록과 같은 문법(굵은 규칙선, 제목,
+          헤어라인 행)으로 따로 선다.
+
+          블로그가 한국어라 제목은 두 언어판 모두 원제이고, 영어판에서도
+          리더가 한국어로 읽도록 lang을 붙인다. "새 창" 안내는 페이지의 언어로
+          되돌린다. */}
+      <section className={styles.writing} aria-labelledby="writing-heading">
+        <div className={styles.writingHead}>
+          <h3 id="writing-heading" className={styles.writingTitle}>
+            {t('writingHeading')}
+          </h3>
+          <a
+            href="https://noopdaa.com"
+            className={styles.link}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            noopdaa.com
+            <span className="sr-only"> {a11y('newWindow')}</span>
+          </a>
+        </div>
+        <ol className={styles.writingList}>
+          {writing.map((post, i) => (
+            <li key={post.href} className={styles.writingItem}>
+              <span className={styles.writingNum} aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
               <a
                 href={post.href}
                 className={styles.writingLink}
@@ -124,11 +142,15 @@ export default function ContactSection({ resumeHref }: ContactSectionProps) {
                   {' '}
                   {a11y('newWindow')}
                 </span>
-                <ArrowUpRight size={13} aria-hidden="true" />
               </a>
+              <ArrowUpRight
+                size={14}
+                className={styles.writingArrow}
+                aria-hidden="true"
+              />
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
     </SectionWrapper>
   );
