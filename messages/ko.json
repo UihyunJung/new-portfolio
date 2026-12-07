@@ -29,7 +29,7 @@
     }
   },
   "about": {
-    "heading": "About Me",
+    "heading": "소개",
     "bio": "온라인 게임 플랫폼의 프론트엔드 개발부터 다양한 웹 서비스 구축까지, 폭넓은 경험을 쌓아왔습니다.\nReact, Next.js, TypeScript를 중심으로 사용자 중심의 인터페이스를 설계하고,\n성능 최적화와 접근성에 깊은 관심을 가지고 있습니다.",
     "highlight1": {
       "value": "10+",
@@ -59,7 +59,7 @@
     }
   },
   "skills": {
-    "heading": "Skills",
+    "heading": "기술",
     "categories": {
       "frontend": "Frontend",
       "styling": "Styling",
@@ -67,10 +67,14 @@
       "testing": "Testing",
       "tools": "Tools & DevOps",
       "libraries": "Libraries"
+    },
+    "levels": {
+      "core": "주력",
+      "used": "사용 경험"
     }
   },
   "experience": {
-    "heading": "Experience",
+    "heading": "경력",
     "groupToggle": "{count}개사 보기",
     "items": {
       "doubledown": {
@@ -123,7 +127,7 @@
     }
   },
   "projects": {
-    "heading": "Projects",
+    "heading": "프로젝트",
     "roleLabel": "ROLE",
     "typeBadgeWork": "업무",
     "typeBadgePersonal": "개인",
@@ -450,7 +454,8 @@
     "linkGithub": "GitHub 저장소"
   },
   "contact": {
-    "heading": "Contact",
+    "heading": "연락처",
+    "status": "프론트엔드 · 웹 퍼블리셔 포지션 구직 중",
     "description": "새로운 기회나 협업에 관심이 있으시다면 편하게 연락 주세요.",
     "resume": "이력서 PDF",
     "copy": "복사",

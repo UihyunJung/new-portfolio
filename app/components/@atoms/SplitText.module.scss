@@ -24,9 +24,17 @@
 
 // 단어를 붙들어 둔다. 이게 없으면 글자마다 독립된 inline-block이라 아무 두
 // 글자 사이에서든 줄이 바뀌고, 리셋의 제목용 `overflow-wrap: anywhere`가
-// 그걸 부추긴다. 단어 사이 공백은 바깥에 남으므로 분리점은 거기뿐이다.
+// 그걸 부추긴다.
 .word {
   white-space: nowrap;
+
+  // 단어 사이 공백. 텍스트 노드로 두면 DOM 텍스트에 한 번 더 실리므로 여기서
+  // 만든다. `normal`이어야 이 공백이 줄바꿈 자리가 된다 — 부모의 nowrap을
+  // 물려받으면 두 단어가 한 덩어리로 붙어 좁은 화면에서 넘친다.
+  & + &::before {
+    content: ' ';
+    white-space: normal;
+  }
 }
 
 // 클립 박스. 디센더가 베이스라인 아래에 있으므로 글자를 깎지 않고
@@ -42,6 +50,12 @@
 // 동안 그 시작을 잡아 두므로, 애니메이션을 꺼도 줄은 제대로 조판된 채 남는다.
 .unit {
   display: inline-block;
+
+  // 보이는 글자. 속성에서 가져와 그리므로 DOM 텍스트에는 없다.
+  &::before {
+    content: attr(data-unit);
+  }
+
   animation: split-rise var(--dur-long) var(--ease-out) both;
   // transform만 쓰는 애니메이션이라 컴포지터가 맡을 수 있다.
   will-change: transform;

@@ -94,11 +94,57 @@
 .value {
   grid-area: value;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
-  color: var(--color-ink);
   overflow-wrap: anywhere;
+}
+
+// 주력은 먹색에 한 단계 굵게, 사용 경험은 한 줄 아래에 흐리고 작게.
+// 크기·굵기·명도가 다 달라야 두 층으로 읽힌다(DESIGN.md).
+.core {
+  color: var(--color-ink);
+  font-weight: var(--weight-medium);
+}
+
+.used {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+// 범례. 시트 위에 한 번만 적는다.
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-md);
+  margin-block-end: var(--space-sm);
+  @include label-prose;
+}
+
+.legendCore,
+.legendUsed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+
+  &::before {
+    content: '';
+    inline-size: var(--space-sm);
+    block-size: var(--rule-solid);
+    background: var(--color-ink);
+  }
+}
+
+.legendCore {
+  color: var(--color-ink);
+}
+
+.legendUsed::before {
+  block-size: var(--rule-hair);
+  background: var(--color-muted);
 }
 
 .count {

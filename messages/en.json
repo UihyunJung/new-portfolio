@@ -29,7 +29,7 @@
     }
   },
   "about": {
-    "heading": "About Me",
+    "heading": "About",
     "bio": "From building frontend for online gaming platforms to diverse web services,\nI've gained extensive experience across the stack.\nI specialize in designing user-centric interfaces with React, Next.js, and TypeScript,\nwith a deep interest in performance optimization and accessibility.",
     "highlight1": {
       "value": "10+",
@@ -67,6 +67,10 @@
       "testing": "Testing",
       "tools": "Tools & DevOps",
       "libraries": "Libraries"
+    },
+    "levels": {
+      "core": "Core",
+      "used": "Also used"
     }
   },
   "experience": {
@@ -451,6 +455,7 @@
   },
   "contact": {
     "heading": "Contact",
+    "status": "Open to frontend and web publishing roles",
     "description": "Interested in new opportunities or collaboration? Feel free to reach out.",
     "resume": "Résumé PDF",
     "copy": "Copy",

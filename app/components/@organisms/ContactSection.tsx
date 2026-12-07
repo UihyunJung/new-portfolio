@@ -1,12 +1,13 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import clsx from 'clsx';
-import { Copy, Check, Download } from 'lucide-react';
+import { ArrowUpRight, Copy, Check, Download } from 'lucide-react';
 import SectionWrapper from '@components/@atoms/SectionWrapper';
 import SectionHeading from '@components/@atoms/SectionHeading';
 import { socialLinks } from '@lib/data/socialLinks';
+import { writing } from '@lib/data/writing';
 import styles from './ContactSection.module.scss';
 
 const EMAIL = 'uihyun.jung@gmail.com';
@@ -19,6 +20,7 @@ interface ContactSectionProps {
 export default function ContactSection({ resumeHref }: ContactSectionProps) {
   const t = useTranslations('contact');
   const a11y = useTranslations('a11y');
+  const locale = useLocale();
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -36,6 +38,12 @@ export default function ContactSection({ resumeHref }: ContactSectionProps) {
   return (
     <SectionWrapper id="contact">
       <SectionHeading>{t('heading')}</SectionHeading>
+      {/* 지금 상태 한 줄. 연락할지 말지를 정하는 정보라 안내문보다 먼저
+          온다. 점은 장식이다. */}
+      <p className={styles.status}>
+        <span className={styles.statusDot} aria-hidden="true" />
+        {t('status')}
+      </p>
       <p className={styles.description}>{t('description')}</p>
 
       <div className={styles.emailRow}>
@@ -93,6 +101,35 @@ export default function ContactSection({ resumeHref }: ContactSectionProps) {
             </li>
           ))}
       </ul>
+
+      {/* 직접 쓴 글. 블로그가 한국어라 제목은 두 언어판 모두 원제이고,
+          영어판에서도 리더가 한국어로 읽도록 lang을 붙인다. "새 창" 안내는
+          페이지의 언어로 되돌린다. */}
+      <section className={styles.writing} aria-labelledby="writing-label">
+        <h3 id="writing-label" className={styles.writingKey}>
+          WRITING
+        </h3>
+        <ul className={styles.writingList}>
+          {writing.map((post) => (
+            <li key={post.href}>
+              <a
+                href={post.href}
+                className={styles.writingLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                lang="ko"
+              >
+                {post.title}
+                <span className="sr-only" lang={locale}>
+                  {' '}
+                  {a11y('newWindow')}
+                </span>
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </SectionWrapper>
   );
 }

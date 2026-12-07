@@ -180,3 +180,75 @@
   font-family: var(--font-body);
   font-size: var(--text-sm);
 }
+
+// 지금 상태. 본문보다 진하고 앞에 액센트 점 하나.
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-block-end: var(--space-2xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink);
+}
+
+.statusDot {
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+// ---- 글 -------------------------------------------------------------------
+.writing {
+  margin-block-start: var(--space-xl);
+  padding-block-start: var(--space-2xs);
+  border-block-start: var(--rule-hair) solid var(--color-rule);
+}
+
+.writingKey {
+  @include label;
+}
+
+.writingList {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--space-3xs);
+}
+
+// 제목이 문장이라 본문 서체다. 한 줄에 화살표까지.
+.writingLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3xs);
+  padding-block: var(--space-2xs);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-ink-2);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--color-rule-2);
+  text-underline-offset: 4px;
+  transition:
+    color var(--dur-micro) var(--ease-out),
+    text-decoration-color var(--dur-micro) var(--ease-out);
+  @include affordance;
+
+  svg {
+    flex: none;
+    align-self: center;
+  }
+
+  @include hover-fine {
+    &:hover {
+      color: var(--color-accent-text);
+      text-decoration-color: var(--color-accent);
+    }
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+    border-radius: 2px;
+  }
+}
