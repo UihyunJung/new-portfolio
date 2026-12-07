@@ -33,15 +33,15 @@
     "bio": "From building frontend for online gaming platforms to diverse web services,\nI've gained extensive experience across the stack.\nI specialize in designing user-centric interfaces with React, Next.js, and TypeScript,\nwith a deep interest in performance optimization and accessibility.",
     "highlight1": {
       "value": "10+",
-      "label": "Years of Web Development"
+      "label": "Years in web publishing and frontend"
     },
     "highlight2": {
       "value": "11",
       "label": "Languages i18n Experience"
     },
     "highlight3": {
-      "value": "E2E",
-      "label": "Test Automation Built"
+      "value": "E2E 27 · Unit 300",
+      "label": "Testing set up"
     },
     "principles": {
       "user": {
@@ -71,37 +71,55 @@
   },
   "experience": {
     "heading": "Experience",
+    "groupToggle": "Show {count} companies",
     "items": {
       "doubledown": {
-        "company": "Double Down Games",
+        "company": "DoubleDown Games",
         "role": "Frontend Developer",
-        "description": "Online gaming platform lobby frontend development. Building large-scale SPA with Next.js, React, TypeScript and supporting 11 languages."
+        "bullets": {
+          "b1": "Contributed to the v1 lobby frontend of a global online gaming platform, then led the v2 re-architecture project within a four-person frontend team",
+          "b2": "Built the 11-language i18n pipeline",
+          "b3": "Established testing with 27 Playwright E2E scenarios and about 300 Vitest unit tests"
+        }
       },
       "darum": {
-        "company": "Darum Inc.",
-        "role": "Web Publisher",
-        "description": "UI development and publishing for various web services. Responsive web implementation, cross-browser compatibility, and web accessibility compliance."
+        "company": "Dareum",
+        "role": "Web Publisher (Team Lead)",
+        "bullets": {
+          "b1": "Led a four-person publishing team through 25 projects for 18 finance and enterprise clients",
+          "b2": "Met WCAG 2.1 AA accessibility and supported browsers across the board"
+        }
       },
       "hexafactory": {
-        "company": "Hexafactory Inc.",
+        "company": "Hexa Factory",
         "role": "Web Publisher / Web Planner",
-        "description": "Web publishing and planning. Service UI/UX design and frontend implementation."
+        "bullets": {
+          "b1": "Combined web publishing with service planning, covering UI/UX design through implementation"
+        }
+      },
+      "planner": {
+        "company": "Web Planner",
+        "role": "3 companies",
+        "description": "Web service planning and project management"
       },
       "itline": {
-        "company": "ITLine Inc.",
-        "role": "Web Planner",
-        "description": "Web service planning and project management."
+        "company": "ITLine",
+        "description": "Web service planning and project management"
       },
       "ise": {
         "company": "ISE Systems",
-        "role": "Web Planner",
-        "description": "Web service planning."
+        "description": "Web service planning"
       },
       "opinity": {
         "company": "Opinity AP",
-        "role": "Web Planner",
-        "description": "Web service planning."
+        "description": "Web service planning"
       }
+    },
+    "education": {
+      "school": "Dankook University (Cheonan Campus) — Bachelor's degree, Industrial Engineering"
+    },
+    "certification": {
+      "name": "Industrial Engineer Information Processing (National Technical Qualification, Korea)"
     }
   },
   "projects": {

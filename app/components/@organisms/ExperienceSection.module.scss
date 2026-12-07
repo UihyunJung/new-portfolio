@@ -39,3 +39,42 @@
     }
   }
 }
+
+// 학력·자격. 경력 목록 아래의 작은 블록 — 두 칸, 항목명 위에 내용.
+.credentials {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  margin-block-start: var(--space-xl);
+
+  @include md {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+}
+
+.credential {
+  padding-block-start: var(--space-2xs);
+  border-block-start: var(--rule-hair) solid var(--color-rule-2);
+}
+
+.credentialKey {
+  @include label;
+}
+
+.credentialValue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3xs) var(--space-sm);
+  margin-block-start: var(--space-3xs);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-ink);
+}
+
+.credentialDate {
+  @include label;
+  @include tnum;
+}

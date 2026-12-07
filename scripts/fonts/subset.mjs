@@ -82,7 +82,34 @@ export const wantedSansRest = localFont({
 `;
 fs.writeFileSync(path.join(OUT_DIR, 'wantedSans.generated.ts'), generated);
 
+// ---- OG 이미지용 ----------------------------------------------------------
+// next/og(Satori)는 woff2와 가변 폰트를 읽지 못한다. 굵기를 고정한 TTF 두
+// 벌을, OG 이미지에 실제로 들어가는 글자(히어로의 이름·직함·소개 + 주소)만
+// 담아 따로 굽는다. 번들에 실리지 않고 빌드 때 이미지를 그릴 때만 읽힌다.
+const ogText = new Set(basicLatin());
+for (const locale of ['ko', 'en']) {
+  const { hero } = JSON.parse(
+    fs.readFileSync(path.resolve(HERE, `../../messages/${locale}.json`), 'utf8'),
+  );
+  for (const text of [hero.name, hero.title, hero.description])
+    for (const char of text) ogText.add(char);
+}
+const ogChars = [...ogText].filter(has).join('');
+fs.mkdirSync(path.join(OUT_DIR, 'og'), { recursive: true });
+for (const weight of [400, 700]) {
+  const ttf = await subsetFont(source, ogChars, {
+    targetFormat: 'sfnt',
+    variationAxes: { wght: weight },
+    // OpenType 기능을 전부 뗀다. Satori의 글꼴 파서가 이 서체의 GSUB
+    // 연쇄 문맥 치환(lookup 6)을 읽다가 죽는다. 이름과 문장 하나를 그리는
+    // 데에는 합자나 대체 글리프가 필요 없다.
+    keepFeatures: [],
+  });
+  fs.writeFileSync(path.join(OUT_DIR, `og/WantedSans-${weight}.ttf`), ttf);
+}
+
 const kb = (buffer) => `${(buffer.length / 1024).toFixed(1)}KB`;
 console.log(`원본 ${kb(source)}`);
 console.log(`site ${siteChars.length}자 ${kb(site)} (preload)`);
 console.log(`rest ${restChars.length}자 ${kb(rest)} (필요할 때만)`);
+console.log(`og ${[...ogChars].length}자 × 2 굵기 (빌드 때만)`);

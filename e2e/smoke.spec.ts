@@ -214,3 +214,40 @@ for (const { path, lang } of LOCALES) {
     expect(text).not.toMatch(/into CI|CI integration/i);
   });
 }
+
+for (const { path, lang } of LOCALES) {
+  test(`og:image와 twitter:image가 나간다 — ${lang}`, async ({
+    page,
+    request,
+  }) => {
+    await page.goto(path);
+    for (const selector of [
+      'meta[property="og:image"]',
+      'meta[name="twitter:image"]',
+    ]) {
+      const url = await page.locator(selector).getAttribute('content');
+      expect(url).toBeTruthy();
+      // 메타에는 배포 주소가 적힌다. 같은 경로를 로컬 서버에서 받아 본다.
+      const local = new URL(url!);
+      const response = await request.get(local.pathname + local.search);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-type']).toContain('image/png');
+    }
+    await expect(
+      page.locator('meta[property="og:image:width"]'),
+    ).toHaveAttribute('content', '1200');
+    await expect(
+      page.locator('meta[property="og:image:height"]'),
+    ).toHaveAttribute('content', '630');
+  });
+}
+
+test('기본 로케일의 접두사 주소는 접두사 없는 주소로 간다', async ({
+  request,
+}) => {
+  // 미들웨어가 살아 있는지도 함께 본다. matcher가 어긋나면 `/ko`가
+  // 리다이렉트 없이 200으로 열려 같은 페이지에 주소가 둘이 된다.
+  const response = await request.get('/ko', { maxRedirects: 0 });
+  expect(response.status()).toBe(307);
+  expect(response.headers()['location']).toBe('/');
+});

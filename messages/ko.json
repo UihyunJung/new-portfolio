@@ -33,15 +33,15 @@
     "bio": "온라인 게임 플랫폼의 프론트엔드 개발부터 다양한 웹 서비스 구축까지, 폭넓은 경험을 쌓아왔습니다.\nReact, Next.js, TypeScript를 중심으로 사용자 중심의 인터페이스를 설계하고,\n성능 최적화와 접근성에 깊은 관심을 가지고 있습니다.",
     "highlight1": {
       "value": "10+",
-      "label": "년 웹 개발 경험"
+      "label": "년 웹 퍼블리싱·프론트엔드"
     },
     "highlight2": {
       "value": "11",
       "label": "개 언어 다국어 지원 경험"
     },
     "highlight3": {
-      "value": "E2E",
-      "label": "테스트 자동화 구축"
+      "value": "E2E 27 · 유닛 300",
+      "label": "테스트 체계 수립"
     },
     "principles": {
       "user": {
@@ -71,37 +71,55 @@
   },
   "experience": {
     "heading": "Experience",
+    "groupToggle": "{count}개사 보기",
     "items": {
       "doubledown": {
         "company": "(주)더블다운게임즈",
         "role": "Frontend Developer",
-        "description": "온라인 게임 플랫폼 로비 프론트엔드 개발. Next.js, React, TypeScript 기반의 대규모 SPA 구축 및 11개 언어 다국어 지원."
+        "bullets": {
+          "b1": "글로벌 온라인 게임 플랫폼 로비 프론트엔드 v1 개발에 참여, 프론트엔드 4인 팀에서 v2 리아키텍처링 프로젝트 리드",
+          "b2": "11개 언어 i18n 파이프라인 구축",
+          "b3": "Playwright E2E 27개 시나리오, Vitest 유닛 테스트 약 300개 체계 수립"
+        }
       },
       "darum": {
         "company": "(주)다름",
-        "role": "Web Publisher",
-        "description": "다양한 웹 서비스의 UI 개발 및 퍼블리싱. 반응형 웹 구현, 크로스 브라우징 대응, 웹 접근성 준수."
+        "role": "Web Publisher (팀 리드)",
+        "bullets": {
+          "b1": "4인 퍼블리싱 팀 리드, 금융·기업 고객사 18곳 25건 수행",
+          "b2": "WCAG 2.1 AA 접근성 준수와 크로스 브라우징 대응"
+        }
       },
       "hexafactory": {
         "company": "(주)헥사팩토리",
         "role": "Web Publisher / Web Planner",
-        "description": "웹 퍼블리싱 및 기획 업무. 서비스 UI/UX 설계와 프론트엔드 구현."
+        "bullets": {
+          "b1": "웹 퍼블리싱과 서비스 기획 병행, UI/UX 설계부터 구현까지 담당"
+        }
+      },
+      "planner": {
+        "company": "Web Planner",
+        "role": "3개사",
+        "description": "웹 서비스 기획 및 프로젝트 관리"
       },
       "itline": {
         "company": "(주)아이티라인",
-        "role": "Web Planner",
-        "description": "웹 서비스 기획 및 프로젝트 관리."
+        "description": "웹 서비스 기획 및 프로젝트 관리"
       },
       "ise": {
         "company": "아이에스이 시스템즈",
-        "role": "Web Planner",
-        "description": "웹 서비스 기획."
+        "description": "웹 서비스 기획"
       },
       "opinity": {
         "company": "오피니티 에이피",
-        "role": "Web Planner",
-        "description": "웹 서비스 기획."
+        "description": "웹 서비스 기획"
       }
+    },
+    "education": {
+      "school": "단국대학교(천안) 산업공학과 졸업"
+    },
+    "certification": {
+      "name": "정보처리산업기사"
     }
   },
   "projects": {
