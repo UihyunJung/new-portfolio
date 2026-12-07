@@ -13,16 +13,13 @@ export default function SkillsSection() {
     <SectionWrapper id="skills" surface>
       <SectionHeading>{t('heading')}</SectionHeading>
 
-      {/* 두 무게의 범례. 아래 시트에서 진한 것이 주력, 흐린 것이 사용
-          경험이다 — 색만으로 가르지 않도록 행 안에서도 줄을 나누고 사용
-          경험 줄에는 보이지 않는 이름표를 붙인다. */}
-      <p className={styles.legend}>
-        <span className={styles.legendCore}>{t('levels.core')}</span>
-        <span className={styles.legendUsed}>{t('levels.used')}</span>
-      </p>
-
       {/* 표 형식 스펙 시트 — 이름, 값, 각주. 헤어라인 행과 등폭 숫자.
-          아이콘도 칩도 카드도 없다. */}
+          아이콘도 칩도 카드도 없다.
+
+          행마다 두 줄이다. 윗줄(굵고 진한)이 주력, 아랫줄(작고 흐린)이
+          사용 경험. 눈에 보이는 범례는 두지 않는다 — 무게 차이로 읽힌다.
+          화면을 보지 않는 사람에게는 줄마다 보이지 않는 이름표가 그 구분을
+          전한다. */}
       <dl className={styles.sheet}>
         {skillCategories.map((category) => (
           <div key={category.key} className={styles.row}>

@@ -8,7 +8,7 @@ import StatValue from '@components/@atoms/StatValue';
 import HeroCanvas from '@components/@atoms/HeroCanvas';
 import useMagnetic from '@hooks/useMagnetic';
 import usePointerField from '@hooks/usePointerField';
-import { CORE_SKILL_NAMES } from '@lib/data/skills';
+import { TICKER_SKILL_NAMES } from '@lib/data/skills';
 import type { Resume } from '@lib/resume';
 import styles from './HeroSection.module.scss';
 
@@ -153,7 +153,7 @@ export default function HeroSection({ resume }: HeroSectionProps) {
           <div className={styles.tickerTrack}>
             {[0, 1].map((copy) => (
               <p key={copy} className={styles.tickerRun}>
-                {CORE_SKILL_NAMES.map((name) => (
+                {TICKER_SKILL_NAMES.map((name) => (
                   <span key={name} className={styles.tickerItem}>
                     {name}
                   </span>

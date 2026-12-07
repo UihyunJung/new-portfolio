@@ -1,9 +1,10 @@
 /**
  * 주력과 사용 경험을 가른다.
  *
- * `core`는 지금 업무에서 주로 쓰는 것이고, `used`는 이전 프로젝트에서 썼거나
- * 보조로 쓰는 것이다. 전부 같은 무게로 나열하면 "무엇을 잘하는가"라는 질문에
- * 답이 안 된다 — Recoil과 Jotai가 나란히 있으면 둘 다 현재형으로 읽힌다.
+ * `core`는 지금 업무에서 주로 쓰는 것이고(시트에서 굵게 보인다), `used`는
+ * 이전 프로젝트에서 썼거나 보조로 쓰는 것이다. 전부 같은 무게로 나열하면
+ * "무엇을 잘하는가"라는 질문에 답이 안 된다 — Recoil과 Jotai가 나란히 있으면
+ * 둘 다 현재형으로 읽힌다.
  */
 export type SkillLevel = 'core' | 'used';
 
@@ -38,7 +39,7 @@ export const skillCategories: SkillCategory[] = [
       core('SCSS Modules'),
       used('SCSS / Sass'),
       used('Responsive Design'),
-      used('Web Accessibility'),
+      core('Web Accessibility'),
     ],
   },
   {
@@ -62,13 +63,13 @@ export const skillCategories: SkillCategory[] = [
   {
     key: 'tools',
     skills: [
-      used('Git'),
+      core('Git'),
       used('Docker'),
       used('Vercel'),
-      used('Storybook'),
+      core('Storybook'),
       used('Gulp'),
-      used('ESLint'),
-      used('Prettier'),
+      core('ESLint'),
+      core('Prettier'),
     ],
   },
   {
@@ -76,16 +77,28 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       core('next-intl'),
       used('WebSocket'),
-      used('Motion / React'),
+      core('Motion / React'),
       used('react-hook-form'),
       used('Zod'),
     ],
   },
 ];
 
-/** 히어로 티커가 흘리는 목록. 주력만, 시트에 적힌 순서대로. */
-export const CORE_SKILL_NAMES = skillCategories.flatMap((category) =>
-  category.skills
-    .filter((skill) => skill.level === 'core')
-    .map((skill) => skill.name),
-);
+/**
+ * 히어로 티커가 흘리는 목록.
+ *
+ * 시트의 `core`에서 뽑지 않고 따로 적는다. 시트에서 굵게 보일 항목은 Git이나
+ * ESLint처럼 늘 쓰는 도구까지 넓어졌는데, 티커는 "무엇으로 만드는 사람인가"를
+ * 한 줄로 흘리는 자리라 그것들까지 실으면 요점이 묻힌다.
+ */
+export const TICKER_SKILL_NAMES = [
+  'React',
+  'Next.js',
+  'TypeScript',
+  'SCSS Modules',
+  'Jotai',
+  'TanStack Query',
+  'Playwright',
+  'Vitest',
+  'next-intl',
+];
