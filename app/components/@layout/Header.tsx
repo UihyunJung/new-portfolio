@@ -157,7 +157,7 @@ export default function Header() {
 
           <div className={styles.actions}>
             <ThemeToggle />
-            <LocaleSwitcher />
+            <LocaleSwitcher section={activeSection} />
             <button
               type="button"
               ref={menuBtnRef}
