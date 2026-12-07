@@ -1,0 +1,34 @@
+#!/bin/sh
+# main으로 push하기 전에 검증을 돌린다. 하나라도 실패하면 push를 막는다.
+#
+# main은 push가 곧 운영 배포다(Vercel이 nooroong.com에 바로 올린다). push가
+# 끝난 뒤에 도는 검사는 배포와 동시에 시작돼서 막지 못하므로 여기서 막는다.
+# dev와 작업 브랜치는 그냥 통과시킨다 — dev는 문제를 찾으려고 올리는 곳이다.
+#
+# 켜는 법: `npm install`이 core.hooksPath를 이 폴더로 맞춘다(package.json의
+# prepare). 급할 때 건너뛰려면 `git push --no-verify`.
+#
+# git이 표준 입력으로 push할 ref를 한 줄씩 준다:
+#   <로컬 ref> <로컬 sha> <원격 ref> <원격 sha>
+
+to_main=0
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+  # 브랜치 삭제(로컬 sha가 전부 0)는 검증할 것이 없다.
+  case "$local_sha" in
+    0000000000000000000000000000000000000000) continue ;;
+  esac
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    to_main=1
+  fi
+done
+
+if [ "$to_main" -eq 0 ]; then
+  exit 0
+fi
+
+echo "main으로 push — 검증을 돌린다 (약 2분). 건너뛰려면 --no-verify"
+if ! npm run verify; then
+  echo ""
+  echo "검증 실패 — push를 막았다. 위 오류를 고친 뒤 다시 push할 것."
+  exit 1
+fi

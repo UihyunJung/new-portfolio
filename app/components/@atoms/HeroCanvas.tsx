@@ -275,13 +275,35 @@ function readPalette(el: Element): RibbonPalette {
   };
 }
 
-let probe: OffscreenCanvasRenderingContext2D | null | undefined;
+let probe:
+  | OffscreenCanvasRenderingContext2D
+  | CanvasRenderingContext2D
+  | null
+  | undefined;
+
+// 색을 읽을 1×1 캔버스. OffscreenCanvas가 없는 브라우저(iOS 16.4 이전의
+// Safari, 일부 인앱 웹뷰)에서는 화면에 붙이지 않은 일반 캔버스를 쓴다.
+//
+// 확인 없이 `new OffscreenCanvas`를 부르면 그 브라우저에서 ReferenceError가
+// 나고, effect 안에서 던져진 오류라 오류 경계가 **페이지 전체**를 "문제가
+// 발생했습니다"로 바꾼다. 장식 하나 때문에 본문이 통째로 사라진다.
+function createProbe():
+  | OffscreenCanvasRenderingContext2D
+  | CanvasRenderingContext2D
+  | null {
+  // 읽기 전용이라 CPU 쪽에 두는 편이 빠르다. 없으면 Chrome이 콘솔에 힌트를 낸다.
+  if (typeof OffscreenCanvas !== 'undefined')
+    return new OffscreenCanvas(1, 1).getContext('2d', {
+      willReadFrequently: true,
+    });
+  const canvas = document.createElement('canvas');
+  canvas.width = 1;
+  canvas.height = 1;
+  return canvas.getContext('2d', { willReadFrequently: true });
+}
 
 function toRgb(css: string): Rgb {
-  // 읽기 전용 프로브라 CPU 쪽에 두는 편이 빠르다. 없으면 Chrome이 콘솔에 힌트를 낸다.
-  probe ??= new OffscreenCanvas(1, 1).getContext('2d', {
-    willReadFrequently: true,
-  });
+  probe ??= createProbe();
   const ctx = probe;
   if (!ctx) return [96, 128, 255];
   ctx.clearRect(0, 0, 1, 1);

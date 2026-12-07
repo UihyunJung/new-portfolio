@@ -16,10 +16,22 @@ npm run typecheck  # tsc --noEmit
 npm run test:e2e   # Playwright 스모크 테스트 (먼저 npm run build)
 npm run fonts:subset  # Wanted Sans 서브셋 다시 굽기 (문구를 고친 뒤)
 npm run fonts:check   # 사이트의 모든 글자가 서브셋에 있는지 검사
+npm run verify     # 위의 검사 전부: lint → typecheck → fonts:check → build → test:e2e
 ```
 
-테스트는 Playwright 스모크 테스트(`e2e/`)뿐이다. **프로덕션 빌드를 상대로
-돈다** — `npm run build`를 먼저 돌릴 것. 유닛 테스트 프레임워크는 없다.
+테스트는 Playwright 스모크 테스트(`e2e/smoke.spec.ts`) 하나뿐이고, Chromium과
+WebKit(iPhone) 두 엔진에서 돈다. **프로덕션 빌드를 상대로 돈다** —
+`npm run build`를 먼저 돌릴 것. 유닛 테스트 프레임워크는 없다.
+
+테스트에는 **눈으로 안 보이고 조용히 깨지는 것만** 둔다(hreflang, 미들웨어
+리다이렉트, 폰트 전송량, 좁은 화면의 가로 넘침, 어떤 엔진에서만 나는 런타임
+오류). 화면을 열면 보이는 것과 네이티브 요소의 키보드 동작은 넣지 않는다 —
+디자인을 고칠 때마다 테스트가 먼저 깨지면 안 돌리게 된다.
+
+검증은 변경 크기에 맞춘다. 문구만 고쳤으면 `fonts:subset`과 `fonts:check`,
+스타일 한 곳이면 lint·typecheck 정도로 충분하고, 전체(`verify`)는 `main`에
+올리기 전에 한 번이다.
+
 패키지 매니저는 npm 하나만 쓴다 — 락파일이 둘이면 의존성 트리가 갈린다.
 
 ## Branches & Deploy
@@ -32,6 +44,13 @@ npm run fonts:check   # 사이트의 모든 글자가 서브셋에 있는지 검
   DevTools의 모바일 에뮬레이션은 WebKit이 아니다. 실제로 그 조합으로 히어로가
   iPhone에서만 깨진 적이 있다.
 - 큰 병합 전에는 `backup/pre-<무엇>-merge-<날짜>` 태그를 main에 찍어 둔다.
+- **`main`으로 push하면 pre-push 훅이 `npm run verify`를 돌리고, 실패하면
+  push를 막는다**(`.githooks/pre-push`, 약 2분). `main`은 push가 곧 운영
+  배포라 push 뒤에 도는 검사로는 막을 수 없다. `dev`와 작업 브랜치는 그냥
+  통과한다. 훅은 `npm install`이 켠다(`prepare`가 `core.hooksPath`를 맞춘다).
+  GitHub Actions는 쓰지 않는다 — PR 없이 로컬에서 병합하는 흐름이라 돌 일이
+  없었다
+- 테스트의 WebKit은 실기기의 Safari와 같지 않다. iPhone 확인을 대신하지 않는다
 
 ## Architecture
 
