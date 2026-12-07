@@ -33,7 +33,7 @@ for (const { path, lang } of LOCALES) {
       }
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
-        lang === 'ko' ? /nooroong.com/?$/ : //en$/,
+        lang === 'ko' ? /nooroong\.com\/?$/ : /\/en$/,
       );
     });
 
