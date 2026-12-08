@@ -1,5 +1,4 @@
 @use '../../assets/styles/@utilities/mixins' as *;
-@use '../../assets/styles/@tokens/breakpoints' as *;
 
 // ============================================
 // 로드 진입
@@ -44,75 +43,18 @@
 }
 
 // ============================================
-// 핀 스테이지
+// 스테이지
 // ============================================
 //
-// 스크롤 타임라인을 지원하는 브라우저에서 히어로는 네 장면짜리 무대가 된다.
-// .pin이 600svh로 늘어나고 .stage가 그 안에 sticky로 붙들리면, 스크롤 500svh
-// 동안 네 장면(인사·이름 → 설명 → 접근성 → 지속성)이 차례로 바뀌고 스펙
-// 패널의 행이 하나씩 들어온다. 전부 `--pin` 뷰 타임라인에 묶인 CSS다 —
-// 스크롤 리스너도 상태도 없다.
+// 히어로는 한 화면이다. 이름·직함·소개·CTA와 프로필 패널이 스크롤 없이 전부
+// 보이고, 스크롤은 곧바로 다음 섹션으로 넘어간다. 예전에는 500svh 동안 네
+// 장면을 넘기는 핀 스테이지였는데, 처음 온 사람이 핵심을 보기까지 화면 다섯
+// 장을 내려야 했다. 장면에 있던 문장들은 About 섹션으로 옮겼다.
 //
-// 이 블록 전체가 `pinned` 가드 안에만 있다. 가드 밖(미지원, reduced-motion,
-// 짧은 뷰포트)에서는 위의 로드 진입만 남고 레이아웃은 지금 보이는 히어로
-// 그대로다. 숨김 상태는 키프레임 안에만 있고 기본 규칙에는 없다.
-//
-// 범위는 cover가 아니라 contain이다. 히어로가 페이지 최상단이고 스크롤포트보다
-// 크므로 contain 0%가 scrollY≈헤더 높이, contain 100%가 sticky가 풀리는
-// 순간이다. cover면 앞 1/4이 도달할 수 없는 구간이 된다. 모바일 툴바가
-// 접히면 svh와 스크롤포트가 어긋나 끝부분이 스테이지가 풀린 뒤에 진행되므로,
-// 의미 있는 움직임은 전부 92% 안에서 끝낸다.
-//
-// 들어옴은 `both`, 나감은 `forwards`. 둘 다 both면 나감의 backward fill
-// (opacity 1)이 목록 뒤에 있어 들어옴의 from(opacity 0)을 덮고, 둘째 챕터가
-// 처음부터 보인다.
-//
-// 숨긴 장면은 visibility가 아니라 pointer-events로 막는다. visibility는
-// 접근성 트리에서도 빠지는데, 스크린 리더는 스크롤로 진행률을 바꾸지 않으니
-// 뒤 장면을 영영 못 만난다. opacity는 AT에 영향이 없어 DOM 순서대로 전부
-// 읽힌다. CTA는 장면 밖에 두어 항상 한 자리에 있고, 좁은 폭에서 스펙 패널에
-// 덮일 때 키보드 포커스가 닿으면 :focus-within이 되살린다 — !important는
-// 애니메이션 값을 덮을 수 있는 유일한 캐스케이드 층이라 여기서만 정당하다.
+// 그래서 여기에는 스크롤 타임라인이 없다. 남은 모션은 로드 진입(위)과
+// 분위기 층뿐이고, 캔버스 리본만 스크롤 진행률을 JS로 읽는다.
 
-@mixin pinned {
-  @include supports-scroll-timeline {
-    // 가로 모드 폰은 스펙 패널이 스테이지에 들어가지 않는다.
-    @media (min-height: 32rem) {
-      @content;
-    }
-  }
-}
-
-@keyframes chapter-in {
-  from {
-    opacity: 0;
-    transform: translateY(26px);
-    pointer-events: none;
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-}
-
-@keyframes chapter-out {
-  from {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-
-  to {
-    opacity: 0;
-    transform: translateY(-26px);
-    pointer-events: none;
-  }
-}
-
-// 좌측 리드(7) + 우측 아티팩트(5)의 분할 구성. 가운데 정렬도, 전체 화면
-// 높이도 아니다 — 히어로의 높이는 담고 있는 것의 높이다.
+// 좌측 리드(7) + 우측 아티팩트(5)의 분할 구성.
 //
 // 빈 패딩이 아니라 흐르는 스택 밴드에서 끝나므로, 밴드의 아래가 곧 히어로의
 // 아래다.
@@ -122,43 +64,26 @@
   overflow: clip;
 }
 
-// 핀 컨테이너. 기본 규칙에서는 아무것도 아닌 블록이다 — 스크롤 타임라인
-// 지원 브라우저에서만 600svh로 늘어나 스테이지를 붙든다.
-.pin {
-  position: relative;
-
-  @include pinned {
-    block-size: 600svh;
-    view-timeline-name: --pin;
-    view-timeline-axis: block;
-  }
-}
-
 // 스테이지. 밴드 패딩은 히어로가 아니라 여기 있다 — 분위기 층(.field)이
 // 스테이지 안에 살므로 패딩까지 덮어야 규칙선 밭이 위 여백에서 끊기지 않는다.
+//
+// 세 행 — 콘텐츠(남는 높이, 세로 중앙), 큐, 티커. 최소 높이가 상단 바를 뺀
+// 한 화면이라 티커가 첫 화면의 바닥에 앉는다. 최소 높이일 뿐이어서, 리드와
+// 패널이 세로로 쌓이는 좁은 화면에서는 내용만큼 늘어난다. 짧은 가로 화면
+// (가로 모드 폰)에서는 한 화면에 맞추지 않는다 — 내용이 눌린다.
 .stage {
   position: relative;
-  @include band(var(--space-2xl), 0);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  align-items: center;
+  @include band(var(--space-xl), 0);
 
   @include wide {
-    @include band(var(--space-3xl), 0);
+    @include band(var(--space-2xl), 0);
   }
 
-  // 상단 바 바로 아래에 붙는다. 바는 sticky라 흐름에 있고 높이가 --bar-h +
-  // 헤어라인이므로 그만큼 비켜야 1px이 겹치지 않는다.
-  //
-  // 세 행 — 콘텐츠(남는 높이, 세로 중앙), 큐, 티커. 티커가 스테이지의 바닥이라
-  // 아래 패딩은 없다. 스테이지가 뷰포트 높이라 콘텐츠 아래가 비는데, 그 빈
-  // 공간이 스테이지 *안*에 있어야 한다. 티커를 밖에 두면 스테이지가 풀리며
-  // 올라갈 때 그 빈 절반이 티커 앞에 빈 띠로 드러난다.
-  @include pinned {
-    position: sticky;
-    inset-block-start: calc(var(--bar-h) + var(--rule-hair));
-    block-size: calc(100svh - var(--bar-h) - var(--rule-hair));
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto auto;
-    align-items: center;
-    padding-block: var(--space-lg) 0;
+  @media (min-height: 32rem) {
+    min-block-size: calc(100svh - var(--bar-h) - var(--rule-hair));
   }
 }
 
@@ -295,146 +220,14 @@
   @include lg {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: var(--space-2xl);
-  }
-
-  // 핀 모드의 좁은 폭에서는 스펙 패널이 마지막 장면이 되어 리드와 같은 칸에
-  // 겹친다. 스테이지 한 화면에 리드와 패널을 같이 세울 높이가 없다.
-  @include pinned {
-    > * {
-      grid-area: 1 / 1;
-    }
-
-    @include lg {
-      .spec {
-        grid-area: 1 / 2;
-      }
-    }
+    // 패널을 리드의 세로 중앙에 둔다. 위에 붙이면 이름 옆이 비고 패널이
+    // 인사말 줄에 걸린다.
+    align-items: center;
   }
 }
 
 .lede {
   min-width: 0;
-
-  @include pinned {
-    display: grid;
-  }
-}
-
-// 네 장면이 같은 칸에 겹친다. 가장 긴 장면이 리드의 높이를 정하므로
-// 스테이지 높이는 여전히 콘텐츠에서 온다 — 절대 배치였다면 0이 된다.
-// 장면 안에는 포커스 가능한 것이 없다. CTA는 장면 밖 .actions에 있다.
-.chapter {
-  min-width: 0;
-
-  & + & {
-    margin-block-start: var(--space-lg);
-  }
-
-  @include pinned {
-    grid-area: 1 / 1;
-    align-self: start;
-
-    & + & {
-      margin-block-start: 0;
-    }
-  }
-}
-
-// ---- 장면 순서 --------------------------------------------------------
-// 스크럽 500svh를 넷이 나눠 갖는다. 전환 하나가 8%(약 40vh)이고 장면마다
-// 22%(약 110vh)를 머문다 — 들어오자마자 나가면 읽을 시간이 없고, 한 휠 틱에
-// 장면이 바뀌면 읽기 전에 지나간다.
-// 넓은 폭에서는 마지막 장면이 물러나지 않는다. 물러나면 남은 스크럽 동안
-// 왼쪽 열이 비고 스테이지가 풀리는 순간 글이 없다.
-//
-// **요소 하나에 스크롤 애니메이션은 하나만.** 들어옴과 나감을 따로 붙였다가
-// 두 브라우저에서 두 번 깨졌다. 빌드의 CSS 최소화가 다중 `animation`
-// 쇼트핸드를 펼치면서 지속시간을 `auto`가 아니라 `0s`로 채우고(스크롤
-// 타임라인에서 0s는 범위를 무시하고 즉시 끝난다), 그걸 `animation-duration:
-// auto, auto`로 덮으니 Chrome은 살았지만 iOS WebKit은 `auto`를 거부해 `0s`가
-// 되살아나 장면 넷이 한꺼번에 겹쳐 보였다. 항목이 하나인 쇼트핸드는 최소화가
-// 지속시간을 건드리지 않아 어느 브라우저에서도 그대로 동작한다.
-//
-// 그래서 들어옴·유지·나감이 한 키프레임(scene-cycle)이고 범위 하나가 장면
-// 전체를 덮는다. 전환은 범위의 21%씩, 유지가 58%다 — 범위 38%(데스크톱)면
-// 전환 8%, 유지 22%가 된다.
-
-@keyframes scene-cycle {
-  0% {
-    opacity: 0;
-    transform: translateY(26px);
-    pointer-events: none;
-  }
-
-  21%,
-  79% {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-26px);
-    pointer-events: none;
-  }
-}
-
-.chapterOne {
-  @include pinned {
-    animation: chapter-out linear forwards;
-    animation-timeline: --pin;
-    animation-range: contain 4% contain 10%;
-
-    @include lg {
-      animation-range: contain 4% contain 12%;
-    }
-  }
-}
-
-.chapterTwo {
-  @include pinned {
-    animation: scene-cycle linear both;
-    animation-timeline: --pin;
-    animation-range: contain 8% contain 36%;
-
-    @include lg {
-      animation-range: contain 10% contain 48%;
-    }
-  }
-}
-
-.chapterThree {
-  @include pinned {
-    animation: scene-cycle linear both;
-    animation-timeline: --pin;
-    animation-range: contain 34% contain 62%;
-
-    @include lg {
-      animation-range: contain 46% contain 84%;
-    }
-  }
-}
-
-.chapterFour {
-  @include pinned {
-    animation: scene-cycle linear both;
-    animation-timeline: --pin;
-    animation-range: contain 60% contain 81%;
-
-    @include lg {
-      animation: chapter-in linear both;
-      animation-timeline: --pin;
-      animation-range: contain 82% contain 90%;
-    }
-  }
-}
-
-// 이름보다 두 단계 작은 디스플레이. 같은 자리에서 이름을 잇는 문장이라
-// 섹션 제목의 여백(section-heading)은 쓰지 않는다.
-.chapterTitle {
-  @include display(var(--text-display-s));
-  margin-block-end: var(--space-sm);
 }
 
 .greeting {
@@ -488,62 +281,26 @@
   }
 }
 
-// 핀 모드에서는 챕터 래퍼가 등장을 맡으므로 설명문과 CTA의 로드 진입을 끈다.
-// 켜 두면 첫 1초 동안 래퍼의 opacity 0 위에 자기 페이드가 겹쳐 이중으로 든다.
+// 한 줄 소개. 이 사람이 무엇 위에서 무엇을 했는지를 한 문장으로 말한다.
+// 줄 길이를 잡아 두지 않으면 넓은 화면에서 한 줄로 늘어져 읽기 어렵다.
 .description {
+  max-inline-size: 34em;
   font-size: var(--text-md);
   line-height: var(--leading-relaxed);
   color: var(--color-ink-2);
   text-wrap: pretty;
   @include enter(rise-in, var(--dur-long), 1s);
-
-  @include md {
-    white-space: pre-line;
-  }
-
-  @include pinned {
-    animation: none;
-  }
 }
 
-// 장면 스택 아래의 고정 행. 장면이 바뀌어도 CTA는 같은 자리에 있다.
-// 좁은 폭에서는 스펙 패널이 이 칸을 덮으므로 마지막 장면과 같이 물러나고,
-// 키보드 포커스가 닿으면 되살아난다(그때 패널은 아래에서 접힌다).
+// 세 가지 행동 — 프로젝트(신호 버튼), 이력서, 연락. 좁은 화면에서는 줄을
+// 바꾼다.
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-xs) var(--space-md);
   margin-block-start: var(--space-lg);
   @include enter(rise-in, var(--dur-long), 1.14s);
-
-  @include pinned {
-    grid-area: 2 / 1;
-    animation: chapter-out linear forwards;
-    animation-timeline: --pin;
-    animation-range: contain 76% contain 81%;
-
-    &:focus-within {
-      opacity: 1 !important;
-      transform: none !important;
-      pointer-events: auto !important;
-    }
-
-    @include lg {
-      animation: none;
-    }
-  }
-}
-
-// 좁은 폭에서 CTA가 포커스로 되살아나면 같은 칸의 스펙 패널을 접는다.
-// lg부터는 패널이 제 열에 있어 접을 이유가 없다 — 사이트의 유일한 max-width
-// 질의인 이유.
-.shell:has(.actions:focus-within) .spec {
-  @include pinned {
-    @media (width < #{$breakpoint-lg}) {
-      opacity: 0 !important;
-    }
-  }
 }
 
 // 시스템에서 유일한 단색 신호 버튼. 반경 6px — 자로 그은 값이지 알약이 아니다.
@@ -622,8 +379,12 @@
 
 // 타이포그래피 링크 — 단어와 1px 밑줄뿐. 상자도 채움도 없다.
 // 밑줄은 페이드가 아니라 커서가 있는 쪽에서 쓸려 들어온다.
+// 연락(버튼)과 이력서(링크)가 같이 쓴다. 이력서에는 아이콘이 붙는다.
 .secondary {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
   padding-block: var(--space-3xs);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
@@ -675,9 +436,8 @@
 // 아티팩트 슬롯
 // ============================================
 
-// 핀 모드에서는 패널도 스크롤이 들여온다. 로드 진입으로 먼저 세워 두면
-// 행이 들어오기 전까지 제목만 있는 빈 틀이 화면에 남아 로딩처럼 읽힌다.
-// 첫 장면의 오른쪽은 캔버스 리본의 자리다.
+// 프로필 패널. 다섯 행이 처음부터 전부 있다 — 기본 규칙이 완성된 상태이고,
+// 로드 진입이 틀을 먼저 세운 뒤 행을 차례로 들인다.
 .spec {
   min-width: 0;
   border: var(--rule-hair) solid var(--color-rule);
@@ -686,16 +446,6 @@
   // 행들이 뒤에서 미끄러져 들어올 때 잘리는 경계이기도 하다.
   overflow: clip;
   @include enter(panel-in, 520ms, 420ms);
-
-  @include pinned {
-    animation: chapter-in linear both;
-    animation-timeline: --pin;
-    animation-range: contain 79% contain 84%;
-
-    @include lg {
-      animation-range: contain 14% contain 22%;
-    }
-  }
 }
 
 .specHead {
@@ -713,9 +463,6 @@
 
 // 패널이 먼저 안착한 뒤 행을 차례로 돌린다. 행은 제목과 형제가 아니라
 // 자체 dl의 자식이라 nth-child(1)부터 센다.
-//
-// 핀 모드에서는 지연 대신 범위로 차례를 만든다. nth-child 규칙이 기본
-// 브랜치의 지연을 (0,2,0) 특이도로 들고 있어, 같은 특이도로 되돌려야 한다.
 .specRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -737,29 +484,6 @@
     grid-template-columns: 6.5rem minmax(0, 1fr);
     gap: var(--space-sm);
     align-items: baseline;
-  }
-
-  @include pinned {
-    animation: row-in linear both;
-    animation-timeline: --pin;
-
-    // 퍼센트 값을 먼저 변수에 담는다. `#{...}%` 보간은 뒤따르는 `contain`을
-    // 나머지 연산으로 읽고, 식을 보간 안에 두면 Prettier가 여러 줄로 쪼갠다.
-    @for $i from 1 through 5 {
-      $from: (81 + ($i - 1) * 2.5) * 1%;
-      $to: (85 + ($i - 1) * 2.5) * 1%;
-      $from-lg: (20 + ($i - 1) * 7) * 1%;
-      $to-lg: (27 + ($i - 1) * 7) * 1%;
-
-      &:nth-child(#{$i}) {
-        animation-delay: 0ms;
-        animation-range: contain $from contain $to;
-
-        @include lg {
-          animation-range: contain $from-lg contain $to-lg;
-        }
-      }
-    }
   }
 }
 
@@ -795,16 +519,6 @@
   @include reduced-motion {
     animation: none;
   }
-
-  // 스테이지 하단 행에 앉고, 스크럽이 끝나갈 때 물러난다. 로드 진입(cue-in)은
-  // 여기서 포기한다 — 스크롤 애니메이션과 한 목록에 두면 지속시간이 깨진다
-  // (장면 순서 주석). 레일의 틱과 라벨의 숨쉬기가 첫 화면의 움직임을 맡는다.
-  @include pinned {
-    margin-block-start: 0;
-    animation: chapter-out linear forwards;
-    animation-timeline: --pin;
-    animation-range: contain 88% contain 96%;
-  }
 }
 
 @keyframes cue-in {
@@ -814,8 +528,8 @@
   }
 }
 
-// 레일은 핀 모드에서도 진행 표시가 아니라 안내다. 스크럽 진행률은 상단 바의
-// 문서 진행 바가 이미 보여 주고, 같은 정보를 두 곳에 두면 둘 다 흐려진다.
+// 레일은 진행 표시가 아니라 안내다. 읽기 진행률은 상단 바의 문서 진행 바가
+// 이미 보여 주고, 같은 정보를 두 곳에 두면 둘 다 흐려진다.
 // 틱이 2.2초에 한 번 위에서 아래로 흘러 "이 방향으로"를 말한다.
 .cueRail {
   position: relative;
@@ -877,11 +591,8 @@
 .ticker {
   margin-block-start: var(--space-lg);
   padding-block: var(--space-sm);
-  // 스테이지 그리드의 마지막 행. 큐와의 간격만 남기고 아래 여백은 없다.
-  @include pinned {
-    margin-block-start: var(--space-sm);
-    align-self: end;
-  }
+  // 스테이지 그리드의 마지막 행. 스테이지가 내용보다 클 때 바닥에 붙는다.
+  align-self: end;
   border-block: var(--rule-hair) solid var(--color-rule);
   background: var(--color-paper-2);
   overflow: hidden;

@@ -2,15 +2,22 @@
 
 import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Copy, Check } from 'lucide-react';
+import clsx from 'clsx';
+import { Copy, Check, Download } from 'lucide-react';
 import SectionWrapper from '@components/@atoms/SectionWrapper';
 import SectionHeading from '@components/@atoms/SectionHeading';
 import { socialLinks } from '@lib/data/socialLinks';
+import type { Resume } from '@lib/resume';
 import styles from './ContactSection.module.scss';
 
 const EMAIL = 'uihyun.jung@gmail.com';
 
-export default function ContactSection() {
+interface ContactSectionProps {
+  /** 이 로케일의 이력서 PDF. 파일이 없으면 링크를 그리지 않는다. */
+  resume?: Resume;
+}
+
+export default function ContactSection({ resume }: ContactSectionProps) {
   const t = useTranslations('contact');
   const a11y = useTranslations('a11y');
   const [copied, setCopied] = useState(false);
@@ -30,6 +37,12 @@ export default function ContactSection() {
   return (
     <SectionWrapper id="contact">
       <SectionHeading>{t('heading')}</SectionHeading>
+      {/* 지금 상태 한 줄. 연락할지 말지를 정하는 정보라 안내문보다 먼저
+          온다. 점은 장식이다. */}
+      <p className={styles.status}>
+        <span className={styles.statusDot} aria-hidden="true" />
+        {t('status')}
+      </p>
       <p className={styles.description}>{t('description')}</p>
 
       <div className={styles.emailRow}>
@@ -59,6 +72,18 @@ export default function ContactSection() {
       </div>
 
       <ul className={styles.links}>
+        {resume && (
+          <li>
+            <a
+              href={resume.href}
+              download={resume.filename}
+              className={clsx(styles.link, styles.linkProse)}
+            >
+              {t('resume')}
+              <Download size={13} aria-hidden="true" />
+            </a>
+          </li>
+        )}
         {socialLinks
           .filter((link) => link.icon !== 'email')
           .map((link) => (

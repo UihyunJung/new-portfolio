@@ -105,8 +105,38 @@
   color: var(--color-accent);
 }
 
+// 글과 썸네일이 한 줄에 선다. 썸네일이 없는 프로젝트는 글이 폭을 다 쓴다.
 .main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
   min-inline-size: 0;
+}
+
+.text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+// 접힌 행의 화면 한 장. 무엇을 만든 것인지 열기 전에 보인다. 패널이 열리면
+// 아래에 스크린샷 스트립이 나오므로 물러난다.
+.thumb {
+  flex: none;
+  inline-size: 3.5rem;
+  block-size: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-sm);
+
+  @include md {
+    inline-size: 5rem;
+  }
+}
+
+.item[open] .thumb {
+  display: none;
 }
 
 .title {
@@ -118,20 +148,25 @@
   }
 }
 
-// 한 줄로 자른다. 설명문을 반복하는 게 아니라 미리 보여주는 것이라,
-// 아래 패널이 전문을 보여주기 시작하면 물러난다.
+// 접힌 행의 성과 한 줄. 넓은 화면에서는 한 줄로 자르고, 좁은 화면에서는
+// 두 줄까지 둔다 — 휴대폰 폭의 한 줄은 수치가 나오기 전에 잘린다.
+// 패널이 열려 RESULTS가 보이기 시작하면 물러난다.
 .opener {
-  display: block;
   margin-block-start: var(--space-3xs);
   font-size: var(--text-xs);
   line-height: var(--leading-normal);
-  color: var(--color-muted);
+  color: var(--color-ink-2);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 
   @include md {
+    display: block;
     font-size: var(--text-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 

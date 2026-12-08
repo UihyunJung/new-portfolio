@@ -6,6 +6,10 @@
 // ============================================
 
 :root {
+  // Wanted Sans는 두 파일로 나뉘어 온다(app/fonts/fonts.ts). 앞의 site가 사이트
+  // 글자를, 뒤의 rest가 KS X 1001의 나머지를 맡고, 스택은 이 이름 하나만 본다.
+  --font-wanted-sans:
+    var(--font-wanted-sans-site), var(--font-wanted-sans-rest);
   --font-display:
     var(--font-space-grotesk), var(--font-wanted-sans), sans-serif;
   --font-body: var(--font-wanted-sans), system-ui, sans-serif;
@@ -29,7 +33,7 @@
   // 이 크기가 필요하다. 다른 곳에서는 쓰지 않는다.
   --text-display-l: clamp(3.5rem, 2.2rem + 5.6vw, 7rem);
 
-  // 굵기 (Wanted Sans 가변 100–900, Space Grotesk 400–700)
+  // 굵기 (Wanted Sans 가변 400–1000, Space Grotesk 400–700)
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;

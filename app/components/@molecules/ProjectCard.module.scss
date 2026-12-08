@@ -182,3 +182,86 @@
     flex: none;
   }
 }
+
+// 문제·이전 단계·개발 방식처럼 한두 문장으로 적는 그룹의 본문.
+.prose {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-ink-2);
+  text-wrap: pretty;
+}
+
+// ---- 성과 ----------------------------------------------------------------
+// 구현 목록(.highlights)보다 위에 오고, 눈에도 한 단계 위다. 수치가 있는
+// 줄은 수치가 왼쪽 열에 디스플레이 서체로 서고, 없는 줄은 설명이 그 열까지
+// 다 쓴다 — 없는 숫자를 세워 두지 않는다.
+.results {
+  display: flex;
+  flex-direction: column;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3xs);
+  padding-block: var(--space-2xs);
+
+  & + & {
+    border-block-start: var(--rule-hair) solid var(--color-rule);
+  }
+
+  &:first-child {
+    padding-block-start: 0;
+  }
+
+  @include sm {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--space-sm);
+    align-items: baseline;
+  }
+}
+
+.figure {
+  @include display(var(--text-xl));
+  @include tnum;
+  color: var(--color-accent-text);
+  white-space: nowrap;
+}
+
+.resultLabel {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-ink);
+  text-wrap: pretty;
+
+  // 수치 없는 줄은 두 열을 다 쓴다.
+  &:only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+// ---- 이전 버전 스택 ---------------------------------------------------------
+.legacy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-block-start: var(--space-2xs);
+}
+
+.legacyKey {
+  @include label;
+}
+
+// 같은 칩, 한 단계 물러난 색. 지금 쓰는 스택이 아니라는 것을 테두리와
+// 글자색으로 말한다.
+.chipLegacy {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  line-height: 1;
+  padding: 5px var(--space-2xs);
+  border: var(--rule-hair) dashed var(--color-rule-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  white-space: nowrap;
+}

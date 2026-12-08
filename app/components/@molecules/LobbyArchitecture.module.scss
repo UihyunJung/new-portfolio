@@ -1,0 +1,67 @@
+// 색은 전부 토큰에서 온다. 테마를 바꾸면 다이어그램도 같이 바뀐다.
+// 글자 크기는 viewBox 단위다 — 360 단위 폭이 화면의 320~480px에 놓이므로
+// 13은 대략 11~17px로 그려진다.
+.diagram {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 30rem;
+  block-size: auto;
+  font-family: var(--font-body);
+}
+
+// 선으로 그린 상자. 채움은 종이색 한 단계 — 면을 띄우지 않는다.
+.box,
+.boxStrong {
+  fill: var(--color-paper-2);
+  stroke: var(--color-rule-2);
+  stroke-width: 1;
+  rx: 6px;
+}
+
+// 화면 상자만 잉크색 테두리. 모든 화살표가 향하는 곳이다.
+.boxStrong {
+  stroke: var(--color-ink);
+}
+
+.title {
+  fill: var(--color-ink);
+  font-size: 13px;
+  font-weight: var(--weight-semibold);
+}
+
+.note {
+  fill: var(--color-muted);
+  font-size: 11px;
+}
+
+.step {
+  fill: var(--color-ink-2);
+  font-size: 12px;
+  font-weight: var(--weight-medium);
+}
+
+.section {
+  fill: var(--color-muted);
+  font-size: 11.5px;
+  font-weight: var(--weight-semibold);
+}
+
+.edge {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.25;
+}
+
+.head {
+  fill: var(--color-accent);
+}
+
+.edgeLabel {
+  fill: var(--color-muted);
+  font-size: 11px;
+}
+
+.divider {
+  stroke: var(--color-rule);
+  stroke-width: 1;
+}

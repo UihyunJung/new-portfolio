@@ -19,42 +19,43 @@
     "greeting": "Hello",
     "name": "Uihyun Jung",
     "title": "Frontend Developer",
-    "description": "A frontend developer who prioritizes user experience above all.\nWith over 10 years of web development experience,\nI build modern web apps focused on performance and accessibility.",
-    "ctaAriaLabel": "Scroll to About section",
+    "description": "On a foundation of eight years in web publishing, markup and accessibility, I led the frontend re-architecture of a global gaming platform served in 11 languages.",
     "ctaProjects": "Projects",
+    "ctaResume": "Résumé PDF",
     "ctaContact": "Get in touch",
     "specTitle": "PROFILE",
     "spec": {
       "years": "10+ years"
-    },
-    "chapters": {
-      "intro": {
-        "title": "It starts where the user stands"
-      },
-      "approach": {
-        "title": "Fast, and within everyone’s reach",
-        "body": "Performance and accessibility are not add-ons.\nMarkup that arrives complete from the server, motion that runs in CSS,\nflows checked to the end with a keyboard and a screen reader — that is the baseline."
-      },
-      "scale": {
-        "title": "Code that lasts",
-        "body": "From state-management architecture to end-to-end tests,\nI spend my time on foundations the next person can pick up without a wobble."
-      }
     }
   },
   "about": {
-    "heading": "About Me",
+    "heading": "About",
     "bio": "From building frontend for online gaming platforms to diverse web services,\nI've gained extensive experience across the stack.\nI specialize in designing user-centric interfaces with React, Next.js, and TypeScript,\nwith a deep interest in performance optimization and accessibility.",
     "highlight1": {
       "value": "10+",
-      "label": "Years of Web Development"
+      "label": "Years in web publishing and frontend"
     },
     "highlight2": {
       "value": "11",
       "label": "Languages i18n Experience"
     },
     "highlight3": {
-      "value": "E2E",
-      "label": "Test Automation Built"
+      "value": "E2E 27 · Unit 300",
+      "label": "Testing set up"
+    },
+    "principles": {
+      "user": {
+        "title": "It starts where the user stands",
+        "body": "User experience comes first."
+      },
+      "reach": {
+        "title": "Fast, and within everyone’s reach",
+        "body": "Performance and accessibility are not add-ons. Markup that arrives complete from the server, motion that runs in CSS, flows checked to the end with a keyboard and a screen reader — that is the baseline."
+      },
+      "lasting": {
+        "title": "Code that lasts",
+        "body": "From state-management architecture to end-to-end tests, I spend my time on foundations the next person can pick up without a wobble."
+      }
     }
   },
   "skills": {
@@ -66,41 +67,63 @@
       "testing": "Testing",
       "tools": "Tools & DevOps",
       "libraries": "Libraries"
+    },
+    "levels": {
+      "core": "Core",
+      "used": "Also used"
     }
   },
   "experience": {
     "heading": "Experience",
+    "groupToggle": "Show {count} companies",
     "items": {
       "doubledown": {
-        "company": "Double Down Games",
+        "company": "DoubleDown Games",
         "role": "Frontend Developer",
-        "description": "Online gaming platform lobby frontend development. Building large-scale SPA with Next.js, React, TypeScript and supporting 11 languages."
+        "bullets": {
+          "b1": "Contributed to the v1 lobby frontend of a global online gaming platform, then led the v2 re-architecture project within a four-person frontend team",
+          "b2": "Built the 11-language i18n pipeline",
+          "b3": "Established testing with 27 Playwright E2E scenarios and about 300 Vitest unit tests"
+        }
       },
       "darum": {
-        "company": "Darum Inc.",
-        "role": "Web Publisher",
-        "description": "UI development and publishing for various web services. Responsive web implementation, cross-browser compatibility, and web accessibility compliance."
+        "company": "Dareum",
+        "role": "Web Publisher (Team Lead)",
+        "bullets": {
+          "b1": "Led a four-person publishing team through 25 projects for 18 finance and enterprise clients",
+          "b2": "Met WCAG 2.1 AA accessibility and supported browsers across the board"
+        }
       },
       "hexafactory": {
-        "company": "Hexafactory Inc.",
+        "company": "Hexa Factory",
         "role": "Web Publisher / Web Planner",
-        "description": "Web publishing and planning. Service UI/UX design and frontend implementation."
+        "bullets": {
+          "b1": "Combined web publishing with service planning, covering UI/UX design through implementation"
+        }
+      },
+      "planner": {
+        "company": "Web Planner",
+        "role": "3 companies",
+        "description": "Web service planning and project management"
       },
       "itline": {
-        "company": "ITLine Inc.",
-        "role": "Web Planner",
-        "description": "Web service planning and project management."
+        "company": "ITLine",
+        "description": "Web service planning and project management"
       },
       "ise": {
         "company": "ISE Systems",
-        "role": "Web Planner",
-        "description": "Web service planning."
+        "description": "Web service planning"
       },
       "opinity": {
         "company": "Opinity AP",
-        "role": "Web Planner",
-        "description": "Web service planning."
+        "description": "Web service planning"
       }
+    },
+    "education": {
+      "school": "Dankook University (Cheonan Campus) — Bachelor's degree, Industrial Engineering"
+    },
+    "certification": {
+      "name": "Industrial Engineer Information Processing (National Technical Qualification, Korea)"
     }
   },
   "projects": {
@@ -109,47 +132,126 @@
     "typeBadgeWork": "Work",
     "typeBadgePersonal": "Personal",
     "items": {
-      "lobbyV2": {
-        "title": "Gaming Platform Lobby Frontend v2",
-        "description": "Next-gen lobby system for a global online gaming platform. A re-architecture project that resolved v1's technical debt while dramatically improving performance, scalability, and test coverage.",
-        "role": "Frontend Development Lead",
+      "lobby": {
+        "title": "Global Gaming Platform Lobby Frontend (v1 → v2)",
+        "org": "DoubleDown Games",
+        "role": "v1 Frontend Developer → v2 Project Lead (four-person frontend team)",
+        "headline": "Testing set up with 27 E2E scenarios and about 300 unit tests; 10 → 11 languages",
+        "summary": "Contributed to the v1 lobby of an online gaming platform served in 11 languages, then led its v2 re-architecture.",
+        "problem": "After v1 shipped quickly, global state and server data had become entangled, which made changes expensive, and there was little in place to catch missing translations and regressions before release.",
+        "backstory": "On v1, I developed and maintained features such as in-game settings and history screens.",
+        "results": {
+          "r1": {
+            "value": "27",
+            "label": "Playwright E2E scenarios — 11 specs, configured for four browsers (Chromium · Firefox · WebKit · mobile Chrome)"
+          },
+          "r2": {
+            "value": "~300",
+            "label": "Vitest unit tests — 40 files, failing the run when coverage drops below the threshold"
+          },
+          "r3": {
+            "value": "10 → 11",
+            "label": "Supported languages, with a pipeline that scans translation keys and syncs them with the translation sheet"
+          }
+        },
         "highlights": {
-          "h1": "Designed state management architecture with Jotai + TanStack Query, separating server/client state with cache optimization",
-          "h2": "Built 11-language i18n pipeline with next-intl, including runtime translation-miss detection system",
-          "h3": "Implemented real-time game state sync via WebSocket with automatic reconnection logic",
-          "h4": "Established Playwright E2E + Vitest unit testing framework, integrated automated tests into CI pipeline"
-        }
-      },
-      "lobbyV1": {
-        "title": "Gaming Platform Lobby Frontend v1",
-        "description": "Built the initial frontend for an online gaming platform lobby from scratch. Designed and operated the platform's core infrastructure including i18n, authentication, and real-time communication.",
-        "role": "Frontend Developer",
-        "highlights": {
-          "h1": "Designed global state management and server data fetching architecture using Recoil + SWR",
-          "h2": "Implemented auth/authorization flow with next-auth, including session management and security middleware",
-          "h3": "Built 10-language i18n system with region-specific content branching logic"
+          "h1": "Separated client and server state with Jotai and TanStack Query and defined the caching strategy",
+          "h2": "11-language i18n pipeline on next-intl — translation keys are scanned from the code and synced with the translation sheet",
+          "h3": "Real-time game state sync over WebSocket with automatic reconnection",
+          "h4": "Moved to cookie-session authentication, with Origin checks in the API proxy and cross-tab session sync"
+        },
+        "decisions": {
+          "state": {
+            "area": "State management",
+            "v1": "Recoil",
+            "v2": "Jotai",
+            "why": "Moving to React 19 meant replacing Recoil, which does not support React 19 and is no longer developed. Server data is not copied into atoms; only UI state lives in small atoms."
+          },
+          "data": {
+            "area": "Server data",
+            "v1": "SWR",
+            "v2": "TanStack Query",
+            "why": "In v1, server responses were split between an SWR wrapper and global atoms. Reads and writes now go through two query hooks, and refetching is left to the library defaults."
+          },
+          "testing": {
+            "area": "Testing",
+            "v1": "Jest config only",
+            "v2": "Vitest + Playwright",
+            "why": "Vitest runs ESM and TypeScript without transform configuration and works with React 19. For E2E, one set of scenarios covers four browsers."
+          },
+          "framework": {
+            "area": "Framework",
+            "v1": "Next.js 14 · React 18",
+            "v2": "Next.js 16 · React 19",
+            "why": "To use the automatic memoization of React Compiler."
+          }
+        },
+        "diagram": {
+          "title": "Data flow in lobby v2",
+          "desc": "The UI reads from two stores. UI state lives in Jotai atoms and server data in the TanStack Query cache. Server data comes from the API server through an API proxy, and WebSocket messages are received by handlers that update both stores. For translations, keys are scanned from the code, synced with the translation sheet, downloaded as one JSON file per locale and rendered by next-intl.",
+          "ui": "UI (React components)",
+          "client": "Client state",
+          "clientNote": "Jotai atoms — UI state",
+          "server": "Server state",
+          "serverNote": "TanStack Query cache",
+          "proxy": "API proxy",
+          "api": "API server",
+          "socket": "WebSocket",
+          "socketNote": "Handlers · auto reconnect",
+          "i18n": "i18n pipeline",
+          "i18nScan": "Key scan",
+          "i18nSheet": "Translation sheet",
+          "i18nJson": "Locale JSON × 11",
+          "i18nRender": "next-intl",
+          "read": "read",
+          "fetch": "query · mutate",
+          "patch": "update"
         }
       },
       "publishing": {
-        "title": "Large-Scale Web Publishing Projects",
-        "description": "Published websites and service UIs for diverse enterprises and organizations over 6 years. Delivered dozens of projects with responsive design, cross-browser compatibility, and WCAG accessibility as core principles.",
-        "role": "Web Publisher (Lead)",
+        "title": "Web Publishing for Finance and Enterprise — 25 Projects",
+        "org": "Dareum",
+        "role": "Web Publisher Lead (four-person publishing team)",
+        "headline": "18 clients · 25 projects, WCAG 2.1 AA",
+        "summary": "Led a four-person publishing team through 25 projects for 18 clients over six years.",
+        "results": {
+          "r1": {
+            "value": "25",
+            "label": "Projects for 18 clients — NongHyup Bank, Kiwoom Securities, Hana Financial Group, Volvo Trucks Korea and others"
+          },
+          "r2": {
+            "label": "Met WCAG 2.1 AA and verified keyboard and screen reader compatibility"
+          },
+          "r3": {
+            "label": "Cross-browser support from IE11 to current browsers"
+          }
+        },
         "highlights": {
-          "h1": "Designed semantic markup and SCSS-based component style architecture, built reusable UI pattern library",
-          "h2": "Cross-browser support from IE11 to modern browsers, responsive layouts for mobile, tablet, and desktop",
-          "h3": "WCAG 2.1 AA compliance, keyboard navigation and screen reader compatibility validation"
+          "h1": "Semantic markup and an SCSS component style architecture",
+          "h2": "A UI pattern library reused across projects",
+          "h3": "Responsive layouts for mobile, tablet and desktop"
         }
       },
       "reviewAnalyzer": {
         "title": "Place Review Analyzer",
-        "description": "A Chrome extension that summarizes and analyzes Google Maps reviews using AI. An AI-assisted solo project built end-to-end — from design to deployment — through pair programming with Claude Code.",
-        "role": "Full-stack Development (AI Pair Programming)",
-        "highlights": {
-          "h1": "Drove requirements and design decisions in collaboration with Claude Code, delegating extension, backend, and billing implementation to the AI assistant",
-          "h2": "Designed a TypeScript-based Google Maps review scraper with Vitest fixture tests to stay resilient against DOM structure changes",
-          "h3": "Built the analysis pipeline on Cloudflare Workers + Supabase + Gemini API, separating rate limiting, usage tracking, and premium entitlement logic",
-          "h4": "Implemented Paddle Billing subscriptions with free-tier daily quotas and 90-day analysis history storage"
+        "role": "Full-stack development",
+        "headline": "Released on the Chrome Web Store · 789 installs",
+        "summary": "A Chrome extension that summarizes and analyzes Google Maps reviews with AI, built solo from planning through billing to store release.",
+        "results": {
+          "r1": {
+            "value": "789",
+            "label": "Cumulative Chrome Web Store installs"
+          },
+          "r2": {
+            "label": "Released on the Chrome Web Store and operated as a paid service with Paddle subscriptions and a daily free-tier quota"
+          }
         },
+        "highlights": {
+          "h1": "A review scraper built to survive Google Maps DOM changes, covered by Vitest fixture tests",
+          "h2": "Analysis pipeline on Cloudflare Workers, Supabase and the Gemini API, with rate limiting and usage tracking",
+          "h3": "Paddle Billing subscriptions, premium entitlement checks and 90-day analysis history"
+        },
+        "method": "Pair programming with Claude Code. My part was defining the requirements and constraints and reviewing the design decisions.",
         "shots": {
           "review-analyzer-1": "Entry point on the map",
           "review-analyzer-2": "AI aspect scores",
@@ -160,14 +262,28 @@
       },
       "averageDown": {
         "title": "Stock Average Down Calculator",
-        "description": "A Chrome extension that calculates dollar-cost-averaging for stock positions. Shipped to the Chrome Web Store as a solo developer, using an AI coding assistant to build the extension, serverless backend, and billing integration.",
-        "role": "Full-stack Development (AI Pair Programming)",
-        "highlights": {
-          "h1": "Iterated requirement → generation → refactor cycles with Claude Code to ship a dependency-free, lightweight Vanilla JS + Vite extension",
-          "h2": "Implemented 8-language i18n (EN/KO/JA/ZH-CN/ZH-TW/DE/ES/PT) with automatic dark mode support",
-          "h3": "Designed a Vercel Serverless + Upstash Redis backend for subscription state verification, integrated with Paddle Billing (Merchant of Record)",
-          "h4": "Built Pro-subscription unlock for additional currencies (KRW/JPY/EUR/GBP/CNY/INR/BRL) and shipped to the Chrome Web Store"
+        "role": "Full-stack development",
+        "headline": "Released on the Chrome Web Store · 8 languages · subscriptions",
+        "summary": "A Chrome extension that calculates the average cost when averaging down on a stock. Released on the store with 8 languages and subscription billing.",
+        "results": {
+          "r1": {
+            "label": "Released on the Chrome Web Store"
+          },
+          "r2": {
+            "value": "8 languages",
+            "label": "EN/KO/JA/ZH-CN/ZH-TW/DE/ES/PT, with automatic dark mode"
+          },
+          "r3": {
+            "value": "7 currencies",
+            "label": "KRW/JPY/EUR/GBP/CNY/INR/BRL added with the Pro subscription"
+          }
         },
+        "highlights": {
+          "h1": "A lightweight, dependency-free extension in Vanilla JS and Vite",
+          "h2": "Subscription verification backend on Vercel Serverless and Upstash Redis",
+          "h3": "Paddle Billing (Merchant of Record) integration"
+        },
+        "method": "Solo development using Claude Code",
         "shots": {
           "average-down-1": "Calculation result",
           "average-down-2": "Target average price",
@@ -178,12 +294,20 @@
       },
       "noopdaaBlog": {
         "title": "Noopdaa Blog",
-        "description": "Full-stack blog platform built on Turborepo monorepo. Separated public blog and admin dashboard as independent apps, ensuring type safety and code reusability through shared packages.",
-        "role": "Full-stack Development (Personal Project)",
+        "role": "Full-stack development",
+        "headline": "Running in production at noopdaa.com",
+        "summary": "A blog platform I run myself. The public blog and the admin dashboard are separate apps in a Turborepo monorepo.",
+        "results": {
+          "r1": {
+            "label": "Running in production at noopdaa.com"
+          },
+          "r2": {
+            "label": "Types and UI shared across a blog app, an admin app and shared packages (DB, UI, Config)"
+          }
+        },
         "highlights": {
-          "h1": "Turborepo monorepo architecture — blog app / admin dashboard / shared packages (DB, UI, Config)",
-          "h2": "Designed security model with Supabase RLS policies, auto view-count aggregation and profile creation via DB triggers",
-          "h3": "Built visitor analytics dashboard — device, browser, referrer tracking with Recharts visualization"
+          "h1": "Security model built on Supabase RLS policies, with database triggers for view counts and automatic profile creation",
+          "h2": "Visitor analytics dashboard (device, browser, referrer) visualized with Recharts"
         },
         "shots": {
           "noopdaa-blog-1": "Blog home",
@@ -195,8 +319,6 @@
       }
     },
     "stackLabel": "STACK",
-    "linkGithub": "GitHub",
-    "linkLive": "Visit",
     "highlightsLabel": "HIGHLIGHTS",
     "shotsLabel": "SCREENS",
     "shotsHint": "Click to enlarge",
@@ -315,11 +437,27 @@
       }
     },
     "typeLabel": "TYPE",
-    "linkLabel": "LINK"
+    "linkLabel": "LINK",
+    "orgLabel": "ORG",
+    "periodLabel": "PERIOD",
+    "problemLabel": "PROBLEM",
+    "backstoryLabel": "V1",
+    "decisionsLabel": "DECISIONS",
+    "decisionsCaption": "Technical decisions made in the v2 re-architecture",
+    "decisionArea": "Area",
+    "decisionWhy": "Why",
+    "resultsLabel": "RESULTS",
+    "diagramLabel": "ARCHITECTURE",
+    "methodLabel": "METHOD",
+    "legacyStackLabel": "V1",
+    "linkLive": "Visit service",
+    "linkGithub": "GitHub repository"
   },
   "contact": {
     "heading": "Contact",
+    "status": "Open to frontend and web publishing roles",
     "description": "Interested in new opportunities or collaboration? Feel free to reach out.",
+    "resume": "Résumé PDF",
     "copy": "Copy",
     "copied": "Copied",
     "links": {
