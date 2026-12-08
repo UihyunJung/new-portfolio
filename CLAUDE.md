@@ -97,6 +97,11 @@ WebKit(iPhone) 두 엔진에서 돈다. **프로덕션 빌드를 상대로 돈�
 - `@organisms/` — Hero / About / Skills / Experience / Projects / Contact 섹션
 - `@layout/` — Header, Footer, ThemeProvider, ThemeToggle, LocaleSwitcher
 
+`ScrollToTop`은 네모 버튼이 아니라 **누룽이**(도트 고양이)다. 맨 위에서
+자고, 스크롤하면 깨고, 바닥에서 손을 흔든다. 규칙은 DESIGN.md의 "마스코트"에
+있다. 깨는 지점(400px)이 `ScrollToTop.tsx`의 `WAKE`와 `.module.scss`의
+`$wake` 두 곳에 있으니 같이 고칠 것.
+
 `ErrorPage.module.scss`는 짝이 되는 tsx가 없다. `app/[locale]/error.tsx`와
 `not-found.tsx`가 함께 쓴다.
 
@@ -174,6 +179,11 @@ RESULTS가 항상 HIGHLIGHTS 위에 온다. 수치가 없는 성과에는 `value
 `public/images/projects/`에 `<id>.jpg`(1000px)와 `<id>-thumb.jpg`(320px) 두
 크기로 둔다. `next/image`에 넘길 고유 크기는 `projects.ts`의 `ProjectShot`에
 적는다 — 로드 중 레이아웃이 밀리지 않게.
+
+`public/images/nooroong.png`는 누룽이의 스프라이트 시트다(16칸 × 2줄, 한 칸
+90×108, 칸의 뜻은 `ScrollToTop.module.scss` 머리말에). 이력서처럼 저장소
+밖에서 만든 파일을 그대로 넣은 것이라 저장소 안에서 다시 만들 수 없다.
+`next/image`를 거치지 않고 CSS 배경으로 쓴다 — 리샘플링되면 도트가 뭉개진다.
 
 ## Conventions
 
