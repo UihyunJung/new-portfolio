@@ -140,11 +140,19 @@
 .links {
   display: flex;
   flex-wrap: wrap;
+  // 서체와 크기가 다른 링크가 섞인다(한글 본문체, 라틴 mono). 글자의 밑선을
+  // 맞춘다.
+  align-items: baseline;
   gap: var(--space-lg);
   margin-block-start: var(--space-md);
 }
 
 .link {
+  // inline이면 `tap-target`의 min-height가 먹지 않는다. 예전에는 아이콘이 붙은
+  // 이력서 링크만 inline-flex여서, 터치 기기에서 그것만 44px로 커지고 글자가
+  // 그 가운데로 내려가 옆 링크와 어긋났다.
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--color-ink-2);
@@ -172,10 +180,8 @@
 }
 
 // 한글이 들어가는 링크. mono 라벨은 라틴 토큰 전용이라(DESIGN.md) 본문
-// 서체로 받는다. 아이콘이 붙으므로 한 줄로 정렬한다.
+// 서체로 받는다.
 .linkProse {
-  display: inline-flex;
-  align-items: center;
   gap: var(--space-3xs);
   font-family: var(--font-body);
   font-size: var(--text-sm);

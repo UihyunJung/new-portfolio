@@ -56,6 +56,7 @@ export default function ScrollToTop() {
         <span className={styles.cat} />
         <span className={styles.wave} />
         <span className={styles.zzz} />
+        <span className={styles.bubble} />
       </button>
     </div>
   );
