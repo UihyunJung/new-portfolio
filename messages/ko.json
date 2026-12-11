@@ -255,9 +255,8 @@
         "shots": {
           "review-analyzer-1": "지도 위 진입점",
           "review-analyzer-2": "AI 항목별 점수",
-          "review-analyzer-3": "무료 미리보기",
-          "review-analyzer-4": "Pro 상세 분석",
-          "review-analyzer-5": "팝업 · 사용량"
+          "review-analyzer-3": "Pro 상세 분석",
+          "review-analyzer-4": "팝업 · 사용량"
         }
       },
       "averageDown": {
