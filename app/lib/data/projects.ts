@@ -130,7 +130,6 @@ export const projects: Project[] = [
       { id: 'review-analyzer-2', width: 1000, height: 626 },
       { id: 'review-analyzer-3', width: 1000, height: 626 },
       { id: 'review-analyzer-4', width: 1000, height: 626 },
-      { id: 'review-analyzer-5', width: 1000, height: 626 },
     ],
     links: {
       live: 'https://chromewebstore.google.com/detail/place-review-analyzer-for/okcpoanbjoeajobklbobjbhhmlfkljeg',

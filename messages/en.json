@@ -255,9 +255,8 @@
         "shots": {
           "review-analyzer-1": "Entry point on the map",
           "review-analyzer-2": "AI aspect scores",
-          "review-analyzer-3": "Free preview",
-          "review-analyzer-4": "Pro full insights",
-          "review-analyzer-5": "Popup and usage"
+          "review-analyzer-3": "Pro full insights",
+          "review-analyzer-4": "Popup and usage"
         }
       },
       "averageDown": {
